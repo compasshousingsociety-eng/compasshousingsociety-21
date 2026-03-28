@@ -603,7 +603,7 @@ section{
         }
 
         // 2. Email validation: Must be valid email format - NO SPACES ALLOWED
-        const emailRegex =  /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.(com|in|org|net)$/i;
+        const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z.-]+\.(com|in|org|net)$/i;
         const trimmedEmail = email.trim();
 
         if (!trimmedEmail) {
@@ -717,7 +717,7 @@ section{
     // Validate email on blur (when user leaves the field)
     document.getElementById('email').addEventListener('blur', function () {
         const email = this.value;
-        const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.(com|in|org|net)$/;
+        const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z.-]+\.(com|in|org|net)$/i;
         
         // Only show error if field is not empty AND invalid
         if (email && !emailRegex.test(email)) {
