@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register/Login Page</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Global Header & Footer -->
+    <link rel="stylesheet" href="globalheaderstyles.css">
+    <link rel="stylesheet" href="globalfooterstyles.css">
+    <style>
+        /* CSS Variables for consistent styling */
+        :root {
+            --primary-color: #DBB158;
+            --secondary-color: #F4F0EC;
+            --white: #FFFFFF;
+            --black: #000000;
+            --h1-size: 43px;
+            --h2-size: 33px;
+            --h3-size: 23px;
+            --h4-size: 22px;
+            --h5h6-size: 20px;
+            --text-size: 18px;
+            --link-size: 18px;
+            --small-text: 16px;
+            --vertical-gap: 30px;
+        }
+
+        /* Speed up mobile menu animation */
+        .collapsing {
+            transition: none !important;
+        }
+
+        .modal-overlay,
+        .login-success-modal {
+            pointer-events: none;
+            visibility: hidden;
+        }
+
+        .modal-overlay.active,
+        .login-success-modal.active {
+            pointer-events: auto;
+            visibility: visible;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            margin: auto;
+            background-color: rgba(219, 177, 88, 0.1);
+            /* temporary to test */
+            background-image: url("images/transparent-logo-1.png");
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: 600px auto;
+            opacity: 0.10;
+            pointer-events: none;
+            z-index: -1;
+            will-change: transform;
+        }
+
+
+        :root[data-theme="dark"]::before {
+            background-image: url("images/transparent-logo-1.png");
+            opacity: 0.10;
+        }
+
+        body {
+            /* background-color: var(--secondary-color); */
+            color: var(--black);
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .main-container {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+           
+            width: 100%;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .main-content {
+            display: flex;
+            flex-wrap: wrap;
+            /* background-color: var(--white); */
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            min-height: 600px;
+        }
+
+        /* Logo watermark */
+        .logo-watermark {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 200px;
+            font-weight: bold;
+            color: var(--primary-color);
+            opacity: 0.05;
+            z-index: -1;
+            pointer-events: none;
+            user-select: none;
+        }
+
+        :root[data-theme="dark"] body {
+            color: var(--white) !important;
+        }
+
+        /* Welcome section */
+        .welcome-section {
+            flex: 1;
+            min-width: 300px;
+            background-color: var(--primary-color);
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            color: var(--white);
+        }
+
+        .welcome-section h1 {
+            font-size: var(--h1-size);
+            /* margin-bottom: var(--vertical-gap); */
+            line-height: 1.2;
+        }
+
+        .welcome-section h3 {
+            font-size: var(--h3-size);
+            margin-bottom: var(--vertical-gap);
+            font-weight: 500;
+        }
+
+        .welcome-section p {
+            font-size: var(--text-size);
+            /* margin-bottom: var(--vertical-gap); */
+            line-height: 1.5;
+        }
+
+        /* Forms section */
+        .forms-section {
+            flex: 1.2;
+            min-width: 350px;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .forms-section h2 {
+            font-size: var(--h2-size);
+            margin-bottom: var(--vertical-gap);
+            color: var(--primary-color);
+        }
+
+        /* Form styling */
+        .form-container {
+            display: none;
+        }
+
+        .form-container.active {
+            display: block;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: var(--small-text);
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .form-group label::after {
+            content: " *";
+            color: #ff4444;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 15px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: var(--small-text);
+            transition: border 0.3s;
+            background-color: #fff;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(219, 177, 88, 0.1);
+        }
+
+        .form-control.error {
+            border-color: #ff4444;
+        }
+
+        .password-toggle {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: #777;
+            font-size: 18px;
+            z-index: 2;
+            padding: 5px;
+            transition: color 0.3s;
+        }
+
+        .password-toggle:hover {
+            color: var(--primary-color);
+        }
+
+        .error-message {
+            color: #ff4444;
+            font-size: 14px;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .error-message.show {
+            display: block;
+        }
+
+        /* Success Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            display: none;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background-color: var(--white);
+            padding: 40px;
+            border-radius: 15px;
+            text-align: center;
+            max-width: 500px;
+            width: 90%;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .modal-content i {
+            font-size: 60px;
+            color: #4CAF50;
+            margin-bottom: 20px;
+        }
+
+        .modal-content h3 {
+            font-size: var(--h3-size);
+            margin-bottom: 15px;
+            color: var(--primary-color);
+        }
+
+        .modal-content p {
+            font-size: var(--text-size);
+            margin-bottom: var(--vertical-gap);
+            line-height: 1.5;
+        }
+
+        .modal-btn {
+            padding: 12px 30px;
+            background-color: var(--primary-color);
+            color: var(--white);
+            border: none;
+            border-radius: 8px;
+            font-size: var(--link-size);
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .modal-btn:hover {
+            background-color: #c99e4a;
+        }
+
+        /* Button styling */
+        .btn-styles {
+            display: block;
+            width: 39%;
+            padding: 18px 42px;
+            background-color: var(--primary-color);
+            color: var(--white);
+            border: none;
+            border-radius: 4px;
+            font-size: var(--link-size);
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            margin-bottom: var(--vertical-gap);
+            /* margin: 0 auto var(--vertical-gap); */
+        }
+
+      
+
+      
+
+        /* Toggle between forms - Updated with primary color background */
+        .form-toggle {
+            /* text-align: center; */
+            font-size: var(--link-size);
+        }
+
+        .form-toggle a {
+         
+            color:#c99e4a;
+            cursor: pointer;
+            
+        }
+
+        .form-toggle a:hover {
+            color:#c99e4a;
+            cursor: pointer;
+         
+        }
+
+        .form-toggle p {
+            margin-bottom: 10px;
+        }
+
+        /* Updated toggle link styling */
+        .toggle-link-container {
+            display: flex;
+            justify-content: center;
+            margin-top: 15px;
+        }
+
+        .toggle-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 44px;
+            min-width: 160px;
+        }
+
+        /* Login Success Modal */
+        .login-success-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            display: none;
+        }
+
+        .login-success-modal.active {
+            display: flex;
+        }
+
+        /* Responsive design */
+        @media (max-width: 768px) {
+            .main-container {
+                padding: 20px 15px;
+            }
+
+            .main-content {
+                flex-direction: column;
+                min-height: auto;
+            }
+
+            .welcome-section,
+            .forms-section {
+                padding: 30px;
+            }
+
+            .welcome-section h1 {
+                font-size: 36px;
+            }
+
+            .forms-section h2 {
+                font-size: 28px;
+            }
+
+            .logo-watermark {
+                font-size: 150px;
+            }
+
+            .modal-content {
+                padding: 30px 20px;
+            }
+
+            .form-toggle a {
+                padding: 10px 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .main-container {
+                padding: 15px 10px;
+            }
+
+            .welcome-section,
+            .forms-section {
+                padding: 25px 20px;
+            }
+
+            .welcome-section h1 {
+                font-size: 32px;
+            }
+
+            .forms-section h2 {
+                font-size: 26px;
+            }
+
+            .logo-watermark {
+                font-size: 120px;
+            }
+
+            .form-toggle a {
+                padding: 8px 16px;
+                font-size: 16px;
+            }
+        }
+
+        /* Specific device adjustments */
+        @media (width: 1366px) or (width: 1536px) or (width: 1280px) {
+            .main-content {
+                max-width: 1100px;
+            }
+        }
+
+        @media (width: 360px) or (width: 390px) or (width: 393px) or (width: 412px) {
+            .main-container {
+                padding: 10px;
+            }
+
+            .main-content {
+                min-height: auto;
+            }
+        }
+
+        /* For tablet devices */
+        @media (min-width: 768px) and (max-width: 1024px) {
+            .main-content {
+                max-width: 90%;
+                margin: 0 auto;
+            }
+        }
+
+        input[type="password"]::-ms-reveal,
+        input[type="password"]::-ms-clear {
+            display: none;
+        }
+
+        :root[data-theme="dark"] {
+            /* background-color: var(--black); */
+        }
+
+
+        :root[data-theme="dark"] .forms-section {
+            /* background-color: black; */
+            color: var(--white);
+            border: 1px solid var(--white);
+            border-radius: 0px;
+        }
+
+       
+        section{
+             padding: 30px 50px;
+                margin-bottom:30px;
+        }
+        button,
+button:focus,
+button:active,
+button:focus-visible,
+.btn,
+.btn:focus,
+.btn:active,
+.btn:focus-visible {
+  outline: none !important;
+  box-shadow: none !important;
+  border: none;
+}
+    </style>
+</head>
+
+<body data-theme="dark">
+    <div id="site-header"></div>
+
+    <!-- Bootstrap JS MUST load BEFORE header.js -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="header.js"></script>
+
+    <!-- Main Content Area -->
+    <div class="main-container">
+        <!-- Registration Success Modal -->
+        <div class="modal-overlay" id="success-modal">
+            <div class="modal-content">
+                <i class="fas fa-check-circle"></i>
+                <h3>Registration Successful!</h3>
+                <p>Your account has been created successfully. You can now login with your credentials.</p>
+                <button class="modal-btn" id="close-modal">Continue</button>
+            </div>
+        </div>
+
+        <!-- Login Success Modal -->
+        <div class="login-success-modal" id="login-success-modal">
+            <div class="modal-content">
+                <i class="fas fa-check-circle"></i>
+                <h3>Login Successful!</h3>
+                <p>Welcome back! You have successfully logged into your account.</p>
+                <button class="modal-btn" id="close-login-modal">Continue</button>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="main-content">
+                <!-- Welcome Section -->
+                <section class="welcome-section">
+                    <h1>Welcome to Our Platform Join Our Growing Community</h1>
+                    <!-- <h2>Join Our Growing Community</h2> -->
+                    <p>Create an account to unlock exclusive features and personalized content. Already have an account?
+                        Simply login to continue.</p>
+                    <p>Experience seamless functionality across all your devices with top-notch security and privacy
+                        features.</p>
+                    <p>
+                        Experience seamless functionality across all your devices with top-notch security and privacy
+                        features.
+                        Enjoy lightning-fast performance optimized for modern platforms and browsers.
+                        Designed with scalability in mind to grow effortlessly alongside your business.
+                        Reliable architecture ensures maximum uptime and a smooth user experience.
+                    </p>
+                    <p>Enjoy smooth functionality with strong security and privacy on any device.</p>
+
+                </section>
+
+                <!-- Forms Section -->
+                <section class="forms-section">
+                    <h2 id="form-title">Create Account</h2>
+
+                    <!-- Registration Form -->
+                    <div class="form-container active" id="register-form">
+                        <form id="registerForm">
+                            <div class="form-group">
+                                <label for="name">Full Name</label>
+                                <input type="text" id="name" class="form-control" placeholder="Enter your full name">
+                                <div class="error-message" id="name-error">Name is required and should not contain
+                                    numbers
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="phone">Phone Number</label>
+                                <input type="tel" id="phone" class="form-control" placeholder=" 10-digit phone number"
+                                    maxlength="10">
+                                <div class="error-message" id="phone-error">Phone number must be 10 digits starting with
+                                    6-9
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="reg-password">Password</label>
+                                <div class="input-wrapper">
+                                    <input type="password" id="reg-password" class="form-control"
+                                        placeholder="enter password">
+                                    <button type="button" class="password-toggle" id="reg-toggle">
+                                        <i class="far fa-eye"></i>
+                                    </button>
+                                </div>
+                                <div class="error-message" id="reg-password-error">Password must be at least 8
+                                    characters
+                                    long</div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="confirm-password">Confirm Password</label>
+                                <div class="input-wrapper">
+                                    <input type="password" id="confirm-password" class="form-control"
+                                        placeholder="Re-enter password">
+                                    <button type="button" class="password-toggle" id="confirm-toggle">
+                                        <i class="far fa-eye"></i>
+                                    </button>
+                                </div>
+                                <div class="error-message" id="confirm-password-error">Passwords do not match</div>
+                            </div>
+
+                            <button type="submit" class="btn-styles" id="register-btn">Register Here</button>
+                        </form>
+
+                       <div class="form-toggle">
+  <p>
+    Already registered?
+    <a id="show-login" class="toggle-link">Click here to login</a>
+  </p>
+</div>
+                    </div>
+
+                    <!-- Login Form -->
+                    <div class="form-container" id="login-form">
+                        <form id="loginForm">
+                            <div class="form-group">
+                                <label for="login-phone">Phone Number</label>
+                                <input type="tel" id="login-phone" class="form-control"
+                                    placeholder="Enter your registered phone number" maxlength="10">
+                                <div class="error-message" id="login-phone-error">Please enter a valid phone number
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="login-password">Password</label>
+                                <div class="input-wrapper">
+                                    <input type="password" id="login-password" class="form-control"
+                                        placeholder="Enter your password">
+                                    <button type="button" class="password-toggle" id="login-toggle">
+                                        <i class="far fa-eye"></i>
+                                    </button>
+                                </div>
+                                <div class="error-message" id="login-password-error">Please enter your password</div>
+                            </div>
+
+                            <button type="submit" class="btn-styles" id="login-btn">Login Here</button>
+                        </form>
+
+                    <div class="form-toggle">
+  <p>
+    Don't have an account?
+    <a id="show-register" class="toggle-link">Click here to register</a>
+  </p>
+</div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div id="side-footer"></div>
+    <script src="footer.js"></script>
+
+    <script>
+        // DOM Elements
+        const registerForm = document.getElementById('register-form');
+        const loginForm = document.getElementById('login-form');
+        const showLoginLink = document.getElementById('show-login');
+        const showRegisterLink = document.getElementById('show-register');
+        const formTitle = document.getElementById('form-title');
+        const successModal = document.getElementById('success-modal');
+        const loginSuccessModal = document.getElementById('login-success-modal');
+        const closeModalBtn = document.getElementById('close-modal');
+        const closeLoginModalBtn = document.getElementById('close-login-modal');
+
+        // Toggle between forms
+        showLoginLink.addEventListener('click', () => {
+            registerForm.classList.remove('active');
+            loginForm.classList.add('active');
+            formTitle.textContent = 'Login to Account';
+            resetFormErrors('registerForm');
+            document.getElementById('login-phone').focus();
+        });
+
+        showRegisterLink.addEventListener('click', () => {
+            loginForm.classList.remove('active');
+            registerForm.classList.add('active');
+            formTitle.textContent = 'Create Account';
+            resetFormErrors('loginForm');
+            document.getElementById('name').focus();
+        });
+
+        // Close modals
+        closeModalBtn.addEventListener('click', () => {
+            successModal.classList.remove('active');
+            // Switch to login form after successful registration
+            registerForm.classList.remove('active');
+            loginForm.classList.add('active');
+            formTitle.textContent = 'Login to Account';
+            resetFormErrors('registerForm');
+        });
+
+        closeLoginModalBtn.addEventListener('click', () => {
+            loginSuccessModal.classList.remove('active');
+        });
+
+        // Password toggle functionality
+        function setupPasswordToggle(passwordId, toggleId) {
+            const passwordInput = document.getElementById(passwordId);
+            const toggleButton = document.getElementById(toggleId);
+            const icon = toggleButton.querySelector('i');
+
+            toggleButton.addEventListener('click', () => {
+                if (passwordInput.type === 'password') {
+                    passwordInput.type = 'text';
+                    icon.classList.remove('fa-eye');
+                    icon.classList.add('fa-eye-slash');
+                } else {
+                    passwordInput.type = 'password';
+                    icon.classList.remove('fa-eye-slash');
+                    icon.classList.add('fa-eye');
+                }
+            });
+        }
+
+        // Setup password toggles
+        setupPasswordToggle('reg-password', 'reg-toggle');
+        setupPasswordToggle('confirm-password', 'confirm-toggle');
+        setupPasswordToggle('login-password', 'login-toggle');
+
+        // Validation functions
+        function validateName(name) {
+            // Name should not contain numbers and should not be empty
+            const nameRegex = /^[A-Za-z\s]{2,}$/;
+            return name.trim() !== '' && nameRegex.test(name) && name.trim().length >= 2;
+        }
+
+        function validatePhone(phone) {
+            // Phone must be exactly 10 digits and start with 6-9 (not 0-5)
+            const phoneRegex = /^[6-9]\d{9}$/;
+            return phone.trim() !== '' && phoneRegex.test(phone);
+        }
+
+        function validatePassword(password) {
+            // Password must be at least 8 characters and not empty
+            return password.trim() !== '' && password.length >= 8;
+        }
+
+        function validateConfirmPassword(password, confirmPassword) {
+            return password === confirmPassword && confirmPassword.trim() !== '';
+        }
+
+        // Show error function
+        function showError(elementId, show) {
+            const errorElement = document.getElementById(elementId);
+            const inputElement = document.getElementById(elementId.replace('-error', ''));
+
+            if (show) {
+                errorElement.classList.add('show');
+                if (inputElement) {
+                    inputElement.classList.add('error');
+                }
+            } else {
+                errorElement.classList.remove('show');
+                if (inputElement) {
+                    inputElement.classList.remove('error');
+                }
+            }
+        }
+
+        // Reset all errors for a form
+        function resetFormErrors(formId) {
+            const form = document.getElementById(formId);
+            const errors = form.querySelectorAll('.error-message');
+            const inputs = form.querySelectorAll('.form-control');
+
+            errors.forEach(error => error.classList.remove('show'));
+            inputs.forEach(input => input.classList.remove('error'));
+        }
+
+        // Phone validation that prevents 0-5 as first digit
+        function validatePhoneInput(value) {
+            if (value.length === 0) return true;
+            if (value.length === 1) {
+                // First digit cannot be 0-5
+                return !/^[0-5]$/.test(value);
+            }
+            return true;
+        }
+
+        // Real-time validation for name field (no numbers)
+        document.getElementById('name').addEventListener('input', (e) => {
+            const value = e.target.value;
+            // Remove any numbers from the input
+            e.target.value = value.replace(/[0-9]/g, '');
+
+            // Real-time validation
+            if (value.trim() === '') {
+                showError('name-error', true);
+                document.getElementById('name-error').textContent = 'Name is required';
+            } else if (!validateName(value)) {
+                showError('name-error', true);
+                document.getElementById('name-error').textContent = 'Name should contain only letters and be at least 2 characters';
+            } else {
+                showError('name-error', false);
+            }
+        });
+
+        // Real-time validation for phone field - UPDATED TO PREVENT 0-5 AS FIRST DIGIT
+        document.getElementById('phone').addEventListener('input', (e) => {
+            let value = e.target.value;
+
+            // Remove any non-digit characters
+            value = value.replace(/\D/g, '');
+
+            // Check if first digit is 0-5
+            if (value.length > 0 && /^[0-5]/.test(value)) {
+                // Remove the first digit if it's 0-5
+                value = value.substring(1);
+            }
+
+            // Limit to 10 digits
+            value = value.substring(0, 10);
+            e.target.value = value;
+
+            // Real-time validation
+            if (value.trim() === '') {
+                showError('phone-error', true);
+                document.getElementById('phone-error').textContent = 'Phone number is required';
+            } else if (value.length > 0 && /^[0-5]/.test(value)) {
+                showError('phone-error', true);
+                document.getElementById('phone-error').textContent = 'Phone number must start with 6-9';
+            } else if (!validatePhone(value)) {
+                showError('phone-error', true);
+                document.getElementById('phone-error').textContent = 'Phone number must be 10 digits starting with 6-9';
+            } else {
+                showError('phone-error', false);
+            }
+        });
+
+        // Real-time validation for login phone field - UPDATED TO PREVENT 0-5 AS FIRST DIGIT
+        document.getElementById('login-phone').addEventListener('input', (e) => {
+            let value = e.target.value;
+
+            // Remove any non-digit characters
+            value = value.replace(/\D/g, '');
+
+            // Check if first digit is 0-5
+            if (value.length > 0 && /^[0-5]/.test(value)) {
+                // Remove the first digit if it's 0-5
+                value = value.substring(1);
+            }
+
+            // Limit to 10 digits
+            value = value.substring(0, 10);
+            e.target.value = value;
+
+            if (value.trim() === '') {
+                showError('login-phone-error', true);
+            } else if (value.length > 0 && /^[0-5]/.test(value)) {
+                showError('login-phone-error', true);
+            } else if (!validatePhone(value)) {
+                showError('login-phone-error', true);
+            } else {
+                showError('login-phone-error', false);
+            }
+        });
+
+        // Real-time validation for password field
+        document.getElementById('reg-password').addEventListener('input', (e) => {
+            const value = e.target.value;
+
+            if (value.trim() === '') {
+                showError('reg-password-error', true);
+                document.getElementById('reg-password-error').textContent = 'Password is required';
+            } else if (value.length < 8) {
+                showError('reg-password-error', true);
+                document.getElementById('reg-password-error').textContent = 'Password must be at least 8 characters';
+            } else {
+                showError('reg-password-error', false);
+            }
+
+            // Also validate confirm password if it has value
+            const confirmPassword = document.getElementById('confirm-password').value;
+            if (confirmPassword) {
+                if (!validateConfirmPassword(value, confirmPassword)) {
+                    showError('confirm-password-error', true);
+                } else {
+                    showError('confirm-password-error', false);
+                }
+            }
+        });
+
+        // Real-time validation for confirm password field
+        document.getElementById('confirm-password').addEventListener('input', (e) => {
+            const password = document.getElementById('reg-password').value;
+            const confirmPassword = e.target.value;
+
+            if (confirmPassword.trim() === '') {
+                showError('confirm-password-error', true);
+                document.getElementById('confirm-password-error').textContent = 'Please confirm your password';
+            } else if (!validateConfirmPassword(password, confirmPassword)) {
+                showError('confirm-password-error', true);
+                document.getElementById('confirm-password-error').textContent = 'Passwords do not match';
+            } else {
+                showError('confirm-password-error', false);
+            }
+        });
+
+        // Real-time validation for login password field
+        document.getElementById('login-password').addEventListener('input', (e) => {
+            const value = e.target.value;
+
+            if (value.trim() === '') {
+                showError('login-password-error', true);
+            } else {
+                showError('login-password-error', false);
+            }
+        });
+
+        // Prevent spaces in all input fields
+        function preventSpaces(inputId) {
+            const input = document.getElementById(inputId);
+            input.addEventListener('keydown', (e) => {
+                if (e.key === ' ') {
+                    e.preventDefault();
+                }
+            });
+
+            // Also trim on blur
+            input.addEventListener('blur', () => {
+                input.value = input.value.trim();
+            });
+        }
+
+        // Apply space prevention to all fields
+        preventSpaces('name');
+        preventSpaces('phone');
+        preventSpaces('reg-password');
+        preventSpaces('confirm-password');
+        preventSpaces('login-phone');
+        preventSpaces('login-password');
+
+        // Register form submission
+        document.getElementById('registerForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            // Get form values
+            const name = document.getElementById('name').value;
+            const phone = document.getElementById('phone').value;
+            const password = document.getElementById('reg-password').value;
+            const confirmPassword = document.getElementById('confirm-password').value;
+
+            // Validation flags
+            let isValid = true;
+
+            // Validate name (check for empty after trim)
+            if (!validateName(name)) {
+                showError('name-error', true);
+                document.getElementById('name-error').textContent = 'Name is required and should contain only letters';
+                isValid = false;
+            } else {
+                showError('name-error', false);
+            }
+
+            // Validate phone
+            if (!validatePhone(phone)) {
+                showError('phone-error', true);
+                document.getElementById('phone-error').textContent = 'Phone number must be 10 digits starting with 6-9';
+                isValid = false;
+            } else {
+                showError('phone-error', false);
+            }
+
+            // Validate password
+            if (!validatePassword(password)) {
+                showError('reg-password-error', true);
+                document.getElementById('reg-password-error').textContent = 'Password must be at least 8 characters';
+                isValid = false;
+            } else {
+                showError('reg-password-error', false);
+            }
+
+            // Validate confirm password
+            if (!validateConfirmPassword(password, confirmPassword)) {
+                showError('confirm-password-error', true);
+                document.getElementById('confirm-password-error').textContent = 'Passwords do not match';
+                isValid = false;
+            } else {
+                showError('confirm-password-error', false);
+            }
+
+            // If all validations pass
+            if (isValid) {
+                // Show success modal
+                successModal.classList.add('active');
+
+                // Reset form
+                document.getElementById('registerForm').reset();
+
+                // Reset all error states
+                resetFormErrors('registerForm');
+            }
+        });
+
+        // Login form submission
+        document.getElementById('loginForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            // Get form values
+            const phone = document.getElementById('login-phone').value;
+            const password = document.getElementById('login-password').value;
+
+            // Validation flags
+            let isValid = true;
+
+            // Validate phone
+            if (!validatePhone(phone)) {
+                showError('login-phone-error', true);
+                isValid = false;
+            } else {
+                showError('login-phone-error', false);
+            }
+
+            // Validate password (just check not empty for login)
+            if (password.trim() === '') {
+                showError('login-password-error', true);
+                isValid = false;
+            } else {
+                showError('login-password-error', false);
+            }
+
+            // If all validations pass
+            if (isValid) {
+                // Show login success modal (same as registration modal)
+                loginSuccessModal.classList.add('active');
+
+                // Reset form
+                document.getElementById('loginForm').reset();
+
+                // Reset all error states
+                resetFormErrors('loginForm');
+            }
+        });
+
+        // Initialize with first field focused
+        document.getElementById('name').focus();
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Pricing</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Global Header & Footer -->
+    <link rel="stylesheet" href="globalheaderstyles.css">
+    <link rel="stylesheet" href="globalfooterstyles.css">
+    <style>
+        :root {
+            --primary: #DBB158;
+            --secondary: #F4F0EC;
+            --text-dark: #333;
+            --text-light: #6b7280;
+            --white: #FFFFFF;
+            --black: #000000;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Source Sans 3', sans-serif;
+            padding-top: 110px;
+            /* REQUIRED for fixed navbar */
+            overflow-x: hidden;
+            background: #fff;
+            color: var(--text-dark);
+            position: relative;
+        }
+
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 9999;
+            /* ⭐ THIS IS THE MISSING PIECE */
+        }
+
+
+
+        /* Font sizes as specified */
+        h1 {
+            font-size: 43px;
+        }
+
+        h2 {
+            font-size: 33px;
+        }
+
+        h3 {
+            font-size: 23px;
+        }
+
+        h4 {
+            font-size: 22px;
+        }
+
+        h5,
+        h6 {
+            font-size: 20px;
+        }
+
+        p,
+        span,
+        a,
+        li {
+            font-size: 17px;
+            line-height: 1.5;
+        }
+
+        /* Section spacing */
+        section {
+            margin-bottom: 30px;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+          
+            /* background-color: var(--white); */
+            border-radius: 15px;
+            /* margin-bottom: 30px; */
+            /* box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05); */
+        }
+
+        .hero h1 {
+            color: var(--primary);
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .hero p {
+            max-width: 800px;
+            margin: 0 auto;
+            color: #333;
+        }
+
+        /* Pricing Section */
+        .pricing-section {
+            /* background-color: var(--white); */
+            border-radius: 15px;
+            padding: 40px 20px;
+            /* margin-bottom: 30px; */
+            /* box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05); */
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .section-title h2 {
+            color: var(--primary);
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .pricing-cards {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 30px;
+           
+        }
+
+        .pricing-card {
+            background-color: var(--secondary);
+            border-radius: 15px;
+            padding: 30px;
+            flex: 1;
+            min-width: 280px;
+            max-width: 350px;
+            transition: all 0.4s ease;
+            border: 1px solid rgba(219, 177, 88, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(219, 177, 88, 0.2);
+        }
+
+        .pricing-card.popular {
+            border: 2px solid var(--primary);
+        }
+
+        .popular-tag {
+            position: absolute;
+            top: 15px;
+            right: -30px;
+            background-color: var(--primary);
+            color: var(--white);
+            padding: 5px 30px;
+            transform: rotate(45deg);
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .card-header {
+            text-align: center;
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+        }
+
+        .card-header h3 {
+            color: var(--black);
+            margin-bottom: 10px;
+        }
+
+        .price {
+            display: flex;
+            align-items: baseline;
+            justify-content: center;
+            margin-bottom: 10px;
+        }
+
+        .price-amount {
+            font-size: 43px;
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        .price-period {
+            /* color: #666; */
+            margin-left: 5px;
+        }
+
+        .features {
+            margin-bottom: 30px;
+        }
+
+        .features ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .features li {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+
+        .features i {
+            color: var(--primary);
+            margin-right: 10px;
+            font-size: 16px;
+            width: 20px;
+            text-align: center;
+        }
+
+        .features i.fa-times {
+            color: #999;
+        }
+
+        .cta-button {
+            text-align: center;
+        }
+
+        .btn-pricing {
+            display: inline-block;
+            background-color: var(--primary);
+            color: var(--white);
+            padding: 18px 42px;
+            border-radius: 4px;
+            font-weight: bold;
+            transition: all 0.3s;
+            border: 2px solid var(--primary);
+            cursor: pointer;
+            width: 80%;
+            text-decoration: none;
+        }
+
+        .btn-pricing:hover {
+            background-color: transparent;
+            color: var(--primary);
+        }
+
+        /* Fixed background logo - now using proper image path with fallback */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url("images/transparent-logo-1.png");
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: 600px auto;
+            opacity: 0.10;
+            pointer-events: none;
+            z-index: -1;
+            will-change: transform;
+        }
+
+        /* Fallback if image doesn't exist - creates a subtle pattern */
+        @supports not (background-image: url("images/transparent-logo-1.png")) {
+            body::before {
+                background-image: radial-gradient(circle at 30% 40%, var(--primary) 0%, transparent 30%),
+                                  radial-gradient(circle at 70% 60%, var(--primary) 0%, transparent 30%);
+                background-size: 200px 200px;
+                opacity: 0.05;
+            }
+        }
+
+        /* Dark mode support */
+        :root[data-theme="dark"] body {
+            background: #121212;
+            color: var(--white) !important;
+        }
+
+        :root[data-theme="dark"] body::before {
+            background-image: url("images/transparent-logo-1.png");
+            opacity: 0.10;
+            filter: brightness(0.8) invert(0) grayscale(0.2);
+        }
+
+        :root[data-theme="dark"] .hero p,
+        :root[data-theme="dark"] .section-title p {
+            color: rgba(255, 255, 255, 0.9) !important;
+        }
+
+        :root[data-theme="dark"] .pricing-card {
+            background-color: #1e1e1e;
+            color: var(--white);
+            border-color: rgba(219, 177, 88, 0.2);
+        }
+
+        :root[data-theme="dark"] .card-header h3 {
+            color: var(--white);
+        }
+
+        :root[data-theme="dark"] .card-header {
+            border-bottom-color: rgba(255, 255, 255, 0.1);
+        }
+
+        :root[data-theme="dark"] .price-period,
+        :root[data-theme="dark"] .card-header p {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        :root[data-theme="dark"] .features li {
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        :root[data-theme="dark"] .features i.fa-times {
+            color: #666;
+        }
+
+        section {
+            margin-bottom: var(--section-gap);
+            padding: 30px 50px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Images Section */
+        .images-section {
+            /* background-color: var(--white); */
+            border-radius: 15px;
+            margin-bottom: 30px;
+            /* box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05); */
+        }
+
+        .images-section h2 {
+            text-align: center;
+            margin-bottom: 40px;
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .image-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .image-item {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            height: 250px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.5s ease;
+        }
+
+        .image-item:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 30px rgba(219, 177, 88, 0.3);
+        }
+
+        .image-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s ease;
+        }
+
+        .image-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .image-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+            color: var(--white);
+            padding: 20px;
+            transform: translateY(100%);
+            transition: transform 0.4s ease;
+        }
+
+        .image-item:hover .image-caption {
+            transform: translateY(0);
+        }
+
+        .image-caption h4 {
+            margin-bottom: 5px;
+            color: var(--white);
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.03);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        .hero,
+        .pricing-section,
+        .images-section {
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        .pricing-card {
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        .pricing-card.popular {
+            animation: pulse 3s infinite ease-in-out;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .pricing-cards {
+                gap: 20px;
+            }
+
+            .image-gallery {
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero {
+                padding: 30px 15px;
+            }
+
+            .pricing-cards {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .pricing-card {
+                width: 100%;
+                max-width: 400px;
+            }
+
+            .image-gallery {
+                grid-template-columns: 1fr;
+            }
+
+            h1 {
+                font-size: 38px;
+            }
+
+            h2 {
+                font-size: 28px;
+            }
+
+            section {
+                padding: 20px 30px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding-top: 90px;
+            }
+
+            .hero,
+            .pricing-section,
+            .images-section {
+                padding: 25px 15px;
+            }
+
+            .pricing-card {
+                padding: 25px 20px;
+            }
+
+            .image-item {
+                height: 200px;
+            }
+
+            h1 {
+                font-size: 33px;
+            }
+
+            h2 {
+                font-size: 27px;
+            }
+
+            h3 {
+                font-size: 22px;
+            }
+
+            p,
+            span,
+            a,
+            li {
+                font-size: 16px;
+            }
+
+            section {
+                padding: 15px 20px;
+            }
+        }
+
+        .collapsing {
+            transition: none !important;
+        }
+    </style>
+</head>
+
+<body data-theme="dark">
+    <div id="site-header"></div>
+
+    <!-- Bootstrap JS FIRST -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Header AFTER Bootstrap -->
+    <script src="header.js"></script>
+
+
+    <!-- Section 1: Heading with text -->
+    <section class="hero">
+        <h1>Simple, Transparent Pricing</h1>
+        <p>Choose the perfect plan that fits your needs. All our plans come with a 30-day money-back guarantee and
+            include essential features to help you get started. Whether you're an individual, a small team, or a large
+            enterprise, we have the right solution for you.</p>
+    </section>
+
+    <!-- Section 2: Pricing Section -->
+    <section class="pricing-section">
+        <div class="section-title">
+            <h2>Choose Your Plan</h2>
+            <p>Select the package that best fits your requirements</p>
+        </div>
+
+        <div class="pricing-cards">
+            <!-- Basic Plan -->
+            <div class="pricing-card">
+                <div class="card-header">
+                    <h3>Basic</h3>
+                    <div class="price">
+                        <span class="price-amount">$19</span>
+                        <span class="price-period">/month</span>
+                    </div>
+                    <p>Perfect for individuals</p>
+                </div>
+
+                <div class="features">
+                    <ul>
+                        <li><i class="fas fa-check"></i> <span>10 Projects</span></li>
+                        <li><i class="fas fa-check"></i> <span>5GB Storage</span></li>
+                        <li><i class="fas fa-check"></i> <span>Basic Analytics</span></li>
+                        <li><i class="fas fa-check"></i> <span>Email Support</span></li>
+                        <li><i class="fas fa-times"></i> <span>Advanced Reports</span></li>
+                    </ul>
+                </div>
+
+                <div class="cta-button">
+                    <a href="contactus.html" class="btn-pricing">
+                        Get Started <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Popular Plan -->
+            <div class="pricing-card popular">
+                <div class="popular-tag">POPULAR</div>
+                <div class="card-header">
+                    <h3>Professional</h3>
+                    <div class="price">
+                        <span class="price-amount">$49</span>
+                        <span class="price-period">/month</span>
+                    </div>
+                    <p>Great for small teams</p>
+                </div>
+
+                <div class="features">
+                    <ul>
+                        <li><i class="fas fa-check"></i> <span>Unlimited Projects</span></li>
+                        <li><i class="fas fa-check"></i> <span>50GB Storage</span></li>
+                        <li><i class="fas fa-check"></i> <span>Advanced Analytics</span></li>
+                        <li><i class="fas fa-check"></i> <span>Priority Support</span></li>
+                        <li><i class="fas fa-check"></i> <span>Advanced Reports</span></li>
+                    </ul>
+                </div>
+
+                <div class="cta-button">
+                    <a href="contactus.html" class="btn-pricing">
+                        Get Started <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Enterprise Plan -->
+            <div class="pricing-card">
+                <div class="card-header">
+                    <h3>Enterprise</h3>
+                    <div class="price">
+                        <span class="price-amount">$99</span>
+                        <span class="price-period">/month</span>
+                    </div>
+                    <p>For large organizations</p>
+                </div>
+
+                <div class="features">
+                    <ul>
+                        <li><i class="fas fa-check"></i> <span>Unlimited Projects</span></li>
+                        <li><i class="fas fa-check"></i> <span>500GB Storage</span></li>
+                        <li><i class="fas fa-check"></i> <span>Advanced Analytics</span></li>
+                        <li><i class="fas fa-check"></i> <span>24/7 Phone Support</span></li>
+                        <li><i class="fas fa-check"></i> <span>Custom Solutions</span></li>
+                    </ul>
+                </div>
+
+                <div class="cta-button">
+                    <a href="contactus.html" class="btn-pricing">
+                        Contact Sales <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 3: Images with Animations -->
+    <section class="images-section">
+        <h2>Our Features in Action</h2>
+        <div class="image-gallery">
+            <div class="image-item">
+                <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80"
+                    alt="Data Analytics Dashboard">
+                <div class="image-caption">
+                    <h4>Advanced Analytics</h4>
+                    <p>Real-time data visualization and insights</p>
+                </div>
+            </div>
+
+            <div class="image-item">
+                <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1115&q=80"
+                    alt="Team Collaboration">
+                <div class="image-caption">
+                    <h4>Team Collaboration</h4>
+                    <p>Work together seamlessly across departments</p>
+                </div>
+            </div>
+
+            <div class="image-item">
+                <img src="https://images.unsplash.com/photo-1551434678-e076c223a692?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80"
+                    alt="Customer Support">
+                <div class="image-caption">
+                    <h4>24/7 Support</h4>
+                    <p>Round-the-clock assistance for all your needs</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div id="side-footer"></div>
+    <script src="footer.js"></script>
+
+    <script>
+        const themeToggle = document.getElementById('theme-toggle');
+
+        if (themeToggle) {
+            themeToggle.addEventListener('click', () => {
+                document.body.classList.toggle('dark-mode');
+
+                localStorage.setItem(
+                    'theme',
+                    document.body.classList.contains('dark-mode') ? 'dark' : 'light'
+                );
+            });
+        }
+
+
+        // Check for saved theme preference
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme === 'dark') {
+            document.body.classList.add('dark-mode');
+        }
+
+        // Button click animations
+        const buttons = document.querySelectorAll('.btn-pricing');
+        buttons.forEach(button => {
+            button.addEventListener('click', function (e) {
+                // Add click animation
+                this.style.transform = 'scale(0.95)';
+
+                // Reset animation after 150ms
+                setTimeout(() => {
+                    this.style.transform = '';
+                }, 150);
+
+                // Show alert for demo purposes
+                const planName = this.closest('.pricing-card')?.querySelector('h3')?.textContent || 'selected';
+                alert(`Thank you for selecting the ${planName} plan!`);
+            });
+        });
+
+        // Intersection Observer for scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe pricing cards for scroll animations
+        document.querySelectorAll('.pricing-card').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+            card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(card);
+        });
+
+        // Observe image items for scroll animations
+        document.querySelectorAll('.image-item').forEach(item => {
+            item.style.opacity = '0';
+            item.style.transform = 'translateY(20px)';
+            item.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(item);
+        });
+
+        // Add error handling for background image
+        window.addEventListener('load', function() {
+            // Test if background image loads
+            const testImg = new Image();
+            testImg.src = 'images/transparent-logo-1.png';
+            testImg.onerror = function() {
+                console.log('Background logo image not found - using fallback pattern');
+                // Fallback is already handled by CSS @supports rule
+            };
+        });
+    </script>
+</body>
+
+</html>

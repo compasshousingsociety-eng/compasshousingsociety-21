@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>404 Page Not Found</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            margin: auto;
+            background-image: url("images/transparent-logo-1.png");
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: 600px auto;
+            opacity: 0.10;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: black;
+            line-height: 1.5;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            position: relative;
+        }
+
+        /* Logo Watermark */
+        .watermark {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            opacity: 0.1;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .logo {
+            font-size: 180px;
+            font-weight: 900;
+            color: #DBB158;
+            letter-spacing: 10px;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1200px;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 30px;
+        }
+
+        /* Header Section */
+        .header {
+            text-align: center;
+            /* margin-bottom: 10px; */
+        }
+
+        h1 {
+            font-size: 43px;
+            color: #DBB158;
+            /* margin-bottom: 15px; */
+        }
+
+        h2 {
+            font-size: 33px;
+            color: black;
+            margin-bottom: 15px;
+        }
+
+        h3 {
+            font-size: 23px;
+            color: black;
+            margin-bottom:10px;
+        }
+
+        h4 {
+            font-size: 22px;
+            color: black;
+            margin-bottom: 15px;
+        }
+
+        h5,
+        h6 {
+            font-size: 20px;
+            color: black;
+            margin-bottom: 15px;
+        }
+
+        p {
+            font-size: 18px;
+            color: black;
+            margin-bottom: 15px;
+        }
+
+        span {
+            font-size: 18px;
+        }
+
+        a,
+        li {
+            font-size: 17px;
+        }
+
+        /* Content Area */
+        .content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 30px;
+            width: 100%;
+        }
+
+        /* 404 Image Section */
+        .image-section {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            margin-bottom: 10px;
+
+        }
+
+        .google-404-img {
+            max-width: 500px;
+            width: 100%;
+            height: auto;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Text Section */
+        .text-section {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* Button */
+        .home-button {
+            display: inline-block;
+            background-color: #DBB158;
+            color: white;
+            font-size: 18px;
+            font-weight: 600;
+            padding: 18px 42px;
+            border-radius:4px;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(219, 177, 88, 0.3);
+            margin-top: 10px;
+        }
+
+
+
+        /* Dark Mode Support */
+        @media (prefers-color-scheme: dark) {
+            body {
+                background-color: #1a1a1a;
+                color: #f0f0f0;
+            }
+
+            h2,
+            h3,
+            h4,
+            h5,
+            h6,
+            p {
+                color: #f0f0f0;
+            }
+
+            .google-404-img {
+                box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            }
+
+            .footer-links a {
+                color: #DBB158;
+            }
+        }
+
+        /* Responsive Styles */
+        /* Tablet Devices */
+        @media (max-width: 1280px) and (min-width: 768px) {
+            .container {
+                max-width: 90%;
+            }
+
+            h1 {
+                font-size: 38px;
+            }
+
+            h2 {
+                font-size: 30px;
+            }
+
+            h3 {
+                font-size: 22px;
+            }
+
+            .google-404-img {
+                max-width: 450px;
+            }
+
+            .logo {
+                font-size: 150px;
+            }
+        }
+
+        /* Mobile Devices */
+        @media (max-width: 767px) {
+            .container {
+                max-width: 95%;
+            }
+
+            h1 {
+                font-size: 32px;
+            }
+
+            h2 {
+                font-size: 26px;
+            }
+
+            h3 {
+                font-size: 20px;
+            }
+
+            h4 {
+                font-size: 20px;
+            }
+
+            h5,
+            h6 {
+                font-size: 18px;
+            }
+
+            p,
+            span {
+                font-size: 17px;
+            }
+
+            a,
+            li {
+                font-size: 16px;
+            }
+
+            .google-404-img {
+                max-width: 320px;
+            }
+
+            .home-button {
+                padding: 12px 30px;
+                font-size: 17px;
+            }
+
+            .logo {
+                font-size: 100px;
+            }
+
+            .footer-links {
+                flex-direction: column;
+                gap: 15px;
+            }
+        }
+
+        /* Small Mobile Devices */
+        @media (max-width: 420px) {
+            h1 {
+                font-size: 28px;
+            }
+
+            h2 {
+                font-size: 22px;
+            }
+
+            h3 {
+                font-size: 20px;
+            }
+
+            h4 {
+                font-size: 18px;
+            }
+
+            .google-404-img {
+                max-width: 280px;
+            }
+
+            .logo {
+                font-size: 80px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Logo Watermark -->
+    <div class="watermark">
+        <div class="logo">404</div>
+    </div>
+
+    <div class="container">
+        <!-- Header Section -->
+        <div class="header">
+            <h1>Page Not Found</h1>
+            <h2>Oops! Something went wrong</h2>
+        </div>
+
+        <!-- Content Area -->
+        <div class="content">
+            <!-- 404 Image -->
+            <div class="image-section">
+                <img src="https://img.freepik.com/free-vector/hand-drawn-404-error_23-2147746234.jpg?semt=ais_hybrid&w=740&q=80"
+                    alt="Google 404 Error Image" class="google-404-img">
+            </div>
+
+            <!-- Text Section -->
+            <div class="text-section">
+                <h3>We couldn't find the page you're looking for</h3>
+                <p>The page might have been moved, deleted, or perhaps you entered the wrong URL. Please check the
+                    address and try again.</p>
+                <!-- Home Button -->
+                <a href="index.html" class="home-button" id="homeButton">
+                    <i class="fas fa-home"></i> Go to Home Screen
+                </a>
+            </div>
+        </div>
+
+    </div>
+
+
+</body>
+
+</html>

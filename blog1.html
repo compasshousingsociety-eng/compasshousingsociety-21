@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Real Estate Blog</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="globalheaderstyles.css">
+    <link rel="stylesheet" href="globalfooterstyles.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+
+        }
+
+        :root {
+            --primary: #DBB158;
+            --secondary: #F4F0EC;
+            --white: #ffffff;
+            --black: #000000;
+        }
+
+        body {
+            font-family: 'Source Sans 3', sans-serif;
+            background-color: var(--white);
+            color: var(--black);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+
+        }
+
+        section {
+            margin-bottom: var(--section-gap);
+            padding: 30px 50px;
+        }
+
+        /* Typography Scale - Strictly following the rules */
+        h1 {
+            font-size: 43px;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        h2 {
+            font-size: 33px;
+            font-weight: 700;
+            line-height: 1.3;
+        }
+
+        h3 {
+            font-size: 23px;
+            font-weight: 600;
+            line-height: 1.3;
+        }
+
+        h4 {
+            font-size: 22px;
+            font-weight: 500;
+            line-height: 1.4;
+        }
+
+        h5,
+        h6 {
+            font-size: 20px;
+            font-weight: 500;
+            line-height: 1.4;
+        }
+
+        p,
+        span,
+        li,
+        a {
+            font-size: 18px;
+        }
+
+        a {
+            font-size: 17px;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* Only allowed font sizes */
+        .text-small {
+            font-size: 16px;
+        }
+
+        .text-xsmall {
+            font-size: 14px;
+        }
+
+      
+
+        /* Hero Section - Reduced height and transparent background */
+        .hero {
+            position: relative;
+            height: 50vh;
+            min-height: 400px;
+            margin-bottom: 30px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://www.shutterstock.com/image-illustration/3d-illustration-newly-built-luxury-260nw-2066280914.jpg');
+            background-size: cover;
+            background-position: center;
+            z-index: 1;
+            opacity: 0.7;
+            /* More transparent background */
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to right, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0.4) 50%, rgba(0, 0, 0, 0.1) 100%);
+            z-index: 2;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 3;
+            color: var(--white);
+            max-width: 700px;
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+
+        .hero-subtitle {
+            font-size: 23px;
+            margin-bottom: 15px;
+            font-weight: 400;
+            /* line-height: 1.4; */
+        }
+
+        .hero-btn {
+          display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    background-color: var(--primary);
+    color: var(--white);
+    padding: 18px 42px;
+    font-weight: 700;
+    font-size: 16px;
+    text-decoration: none;
+    border-radius: 4px;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+        }
+
+
+        /* Featured Section */
+        .featured {
+            display: flex;
+            gap: 50px;
+            align-items: center;
+            margin-bottom: 30px;
+            padding: 30px 0;
+        }
+
+        .featured-content {
+            flex: 1;
+        }
+
+        .featured-content h2 {
+            color: var(--primary);
+        }
+
+        .featured-image {
+            flex: 1;
+            height: 400px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .featured-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .featured h2 {
+            margin-bottom: 10px;
+            /* color: var(--black); */
+        }
+
+        .featured p {
+            margin-bottom: 15px;
+        }
+
+     
+        .section-header {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .section-header h2 {
+            text-align: center;
+            width: 100%;
+            color: var(--primary);
+        }
+
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .blog-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid var(--primary);
+        }
+
+        .blog-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .card-image {
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .blog-card:hover .card-image img {
+            transform: scale(1.05);
+        }
+
+        .card-content {
+            padding: 20px;
+        }
+
+        .card-category {
+            display: inline-block;
+            background-color: var(--primary);
+            color: var(--white);
+            padding: 5px 15px;
+            border-radius: 20px;
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+
+        .card-title {
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+
+        .card-excerpt {
+            margin-bottom: 15px;
+        }
+
+        .card-meta {
+            display: flex;
+            justify-content: space-between;
+            color: var(--primary);
+            font-size: 16px;
+        }
+
+        /* Pagination */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+
+        .page-btn {
+            background-color: var(--secondary);
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+
+        .page-btn:hover {
+            background-color: var(--primary);
+            color: var(--white);
+        }
+
+        .page-btn.active {
+            background-color: var(--primary);
+            color: var(--white);
+        }
+
+        .page-btn.dots {
+            background-color: transparent;
+            cursor: default;
+        }
+
+        .page-btn.dots:hover {
+            background-color: transparent;
+            color: inherit;
+        }
+
+
+        .calculator-section h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: var(--primary);
+        }
+
+        .calculator-cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .calc-card {
+            /* background-color: var(--white); */
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid #eee;
+            border: 1px solid var(--primary);
+        }
+
+        .calc-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+        }
+
+        .calc-card h3 {
+            margin-bottom: 15px;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .calc-icon {
+            font-size: 22px;
+        }
+
+        .calc-input-group {
+            margin-bottom: 20px;
+        }
+
+        .calc-input-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .calc-input-group input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 18px;
+            transition: border-color 0.3s;
+        }
+
+        .calc-input-group input:focus {
+            border-color: var(--primary);
+            outline: none;
+        }
+
+        .calc-results {
+            background-color: var(--secondary);
+            padding: 25px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+
+        .calc-result-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .calc-result-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .calc-result-item.total {
+            font-weight: 700;
+            color: var(--primary);
+            font-size: 20px;
+            margin-top: 15px;
+
+        }
+
+        .calc-btn {
+          display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    background-color: var(--primary);
+    color: var(--white);
+    padding: 18px 42px;
+    font-weight: 700;
+    font-size: 16px;
+    text-decoration: none;
+    border-radius: 4px;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+    overflow: hidden;
+    border: none;
+    z-index: 1;
+        }
+
+
+  
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .blog-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .calculator-cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero {
+                height: 40vh;
+                min-height: 350px;
+            }
+
+            .hero h1 {
+                font-size: 33px;
+            }
+
+            .hero-subtitle {
+                font-size: 20px;
+            }
+
+            .featured {
+                flex-direction: column;
+                gap: 30px;
+            }
+
+            .featured-image {
+                height: 300px;
+                width: 100%;
+            }
+
+            .blog-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .calculator-cards {
+                grid-template-columns: 1fr;
+            }
+
+            .watermark-logo {
+                font-size: 120px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 28px;
+            }
+
+            .hero-subtitle {
+                font-size: 18px;
+            }
+
+            .pagination {
+                flex-wrap: wrap;
+            }
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            margin: auto;
+            background-image: url("images/transparent-logo-1.png");
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: 600px auto;
+            opacity: 0.10;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        :root[data-theme="dark"]::before {
+            background-image: url("images/transparent-logo-1.png");
+            opacity: 0.10;
+        }
+
+        /* Dark mode styles for blog cards */
+        :root[data-theme="dark"] .blog-card {
+            background-color: var(--black) !important;
+            color: #ffffff !important;
+        }
+
+
+        :root[data-theme="dark"] .blog-card:hover {
+            box-shadow: 0 10px 20px rgba(255, 255, 255, 0.1) !important;
+        }
+
+        :root[data-theme="dark"] .calc-results {
+            background: var(--black);
+        }
+
+        :root[data-theme="dark"] body {
+            color: var(--white) !important;
+        }
+
+        /* Always show increment / decrement arrows for number inputs */
+        input[type="number"]::-webkit-inner-spin-button,
+        input[type="number"]::-webkit-outer-spin-button {
+            opacity: 1;
+        }
+
+        /* Optional: make arrows clearer */
+        input[type="number"] {
+            appearance: auto;
+            -webkit-appearance: auto;
+            -moz-appearance: auto;
+        }
+    </style>
+</head>
+
+<body data-theme="dark">
+    <div id="site-header"></div>
+    <script src="header.js"></script>
+    <!-- Hero Section - Reduced height with transparent background -->
+    <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-overlay"></div>
+        <div class="container">
+            <div class="hero-content">
+                <h1>Modern Real Estate Insights</h1>
+                <h3 class="hero-subtitle">Expert analysis, market trends, and investment strategies for today's property
+                    landscape. Discover the future of real estate with data-driven insights.</h3>
+                <a href="blog2.html" class="hero-btn">Explore Properties <i class="fas fa-arrow-right"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Section -->
+    <section class="container">
+        <div class="featured">
+            <div class="featured-content">
+                <h2>2024 Real Estate Market Outlook</h2>
+                <p>The real estate landscape is evolving rapidly with changing economic conditions and buyer
+                    preferences. Understanding these shifts is crucial for both buyers and sellers.</p>
+                <p>Urban migration patterns have shifted dramatically in recent years, with a growing preference for
+                    suburban and rural properties offering more space and amenities.</p>
+                <p>Sustainable and energy-efficient homes are no longer just a trend but a priority for modern buyers,
+                    commanding premium prices in today's market.</p>
+            </div>
+            <div class="featured-image">
+                <img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1471&q=80"
+                    alt="Modern luxury home interior">
+            </div>
+        </div>
+    </section>
+
+    <!-- Blog Section -->
+    <section class="container blog-section">
+        <div class="section-header">
+            <h2>Articles & News</h2>
+        </div>
+
+        <div class="blog-grid" id="blogGrid">
+            <!-- Blog cards will be populated by JavaScript -->
+        </div>
+
+        <!-- Pagination -->
+        <div class="pagination" id="pagination">
+            <!-- Pagination buttons will be populated by JavaScript -->
+        </div>
+    </section>
+
+    <!-- NEW: Property Investment Calculator - Redesigned -->
+    <section class="container calculator-section">
+        <h2>Property Investment Analysis</h2>
+
+        <div class="calculator-cards">
+            <!-- Mortgage Calculator Card -->
+            <div class="calc-card">
+                <h3><i class="fas fa-calculator calc-icon"></i> Mortgage Calculator</h3>
+                <div class="calc-input-group">
+                    <label for="mortgagePrice">Property Price ($)</label>
+                    <input type="number" id="mortgagePrice" value="750000">
+                </div>
+                <div class="calc-input-group">
+                    <label for="mortgageDown">Down Payment (%)</label>
+                    <input type="number" id="mortgageDown" value="20" min="5" max="100">
+                </div>
+                <div class="calc-input-group">
+                    <label for="mortgageRate">Interest Rate (%)</label>
+                    <input type="number" id="mortgageRate" value="5.5" step="0.1">
+                </div>
+                <button class="calc-btn" id="calcMortgageBtn">Calculate Mortgage</button>
+
+                <div class="calc-results" id="mortgageResults">
+                    <div class="calc-result-item">
+                        <span>Monthly Payment</span>
+                        <span id="monthlyPayment">$3,405</span>
+                    </div>
+                    <div class="calc-result-item">
+                        <span>Total Interest</span>
+                        <span id="totalInterest">$475,800</span>
+                    </div>
+                    <div class="calc-result-item">
+                        <span>Loan Amount</span>
+                        <span id="loanAmount">$600,000</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ROI Calculator Card -->
+            <div class="calc-card">
+                <h3><i class="fas fa-chart-line calc-icon"></i> ROI Calculator</h3>
+                <div class="calc-input-group">
+                    <label for="roiPrice">Purchase Price ($)</label>
+                    <input type="number" id="roiPrice" value="500000">
+                </div>
+                <div class="calc-input-group">
+                    <label for="roiRent">Monthly Rent ($)</label>
+                    <input type="number" id="roiRent" value="3200">
+                </div>
+                <div class="calc-input-group">
+                    <label for="roiExpenses">Monthly Expenses ($)</label>
+                    <input type="number" id="roiExpenses" value="1200">
+                </div>
+              <button class="calc-btn" id="calcRoiBtn">Calculate Your Returns</button>
+
+                <div class="calc-results" id="roiResults">
+                    <div class="calc-result-item">
+                        <span>Monthly Cash Flow</span>
+                        <span id="monthlyCashFlow">$2,000</span>
+                    </div>
+                    <div class="calc-result-item">
+                        <span>Annual ROI</span>
+                        <span id="annualROI">8.4%</span>
+                    </div>
+                    <div class="calc-result-item">
+                        <span>Cap Rate</span>
+                        <span id="capRate">6.2%</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Affordability Calculator Card -->
+            <div class="calc-card">
+                <h3><i class="fas fa-home calc-icon"></i> Affordability Calculator</h3>
+                <div class="calc-input-group">
+                    <label for="affordIncome">Annual Income ($)</label>
+                    <input type="number" id="affordIncome" value="120000">
+                </div>
+                <div class="calc-input-group">
+                    <label for="affordDebt">Monthly Debt ($)</label>
+                    <input type="number" id="affordDebt" value="800">
+                </div>
+                <div class="calc-input-group">
+                    <label for="affordDown">Down Payment ($)</label>
+                    <input type="number" id="affordDown" value="100000">
+                </div>
+                <button class="calc-btn" id="calcAffordBtn">Calculate Affordability</button>
+
+                <div class="calc-results" id="affordResults">
+                    <div class="calc-result-item">
+                        <span>Max Home Price</span>
+                        <span id="maxHomePrice">$650,000</span>
+                    </div>
+                    <div class="calc-result-item">
+                        <span>Monthly Budget</span>
+                        <span id="monthlyBudget">$3,000</span>
+                    </div>
+                    <div class="calc-result-item total">
+                        <span>You Can Afford</span>
+                        <span id="affordability">Good</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Add this line BEFORE your footer.js script -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Your existing scripts -->
+    <div id="side-footer"></div>
+    <script src="footer.js"></script>
+
+
+    <script>
+        // Blog data - 18 articles with modern images
+        const blogArticles = [
+            { id: 1, title: "The Rise of Sustainable", category: "Sustainability", excerpt: "How eco-friendly features are becoming standard in modern homes.", date: "May 15, 2024", image: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" },
+            { id: 2, title: "Investing in Vacation Rentals", category: "Investment", excerpt: "Maximizing returns from short-term rental properties in popular.", date: "May 12, 2024", image: "https://images.unsplash.com/photo-1615873968403-89e068629265?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" },
+            { id: 3, title: "Urban vs. Suburban Living", category: "Lifestyle", excerpt: "Comparing the benefits and drawbacks of city and suburban.", date: "May 10, 2024", image: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" },
+            { id: 4, title: "Smart Home Technology ROI", category: "Technology", excerpt: "Which smart home upgrades actually increase property value.", date: "May 8, 2024", image: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" },
+            { id: 5, title: "2024 Mortgage Rate", category: "Finance", excerpt: "Expert analysis of where interest rates are headed this year.", date: "May 5, 2024", image: "https://images.unsplash.com/photo-1560518883-ce09059eeffa?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" },
+            { id: 6, title: "Luxury Market Trends", category: "Luxury", excerpt: "What high-net-worth buyers are looking for in premium properties.", date: "May 3, 2024", image: "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" },
+            { id: 7, title: "First-Time Home Buyer Guide", category: "Buying", excerpt: "A step-by-step guide to purchasing your first property.", date: "April 28, 2024", image: "https://images.unsplash.com/photo-1560185007-cde436f6a4d0?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" },
+            { id: 8, title: "Commercial Real Estate Outlook", category: "Commercial", excerpt: "Post-pandemic recovery and opportunities in commercial property.", date: "April 25, 2024", image: "https://images.unsplash.com/photo-1487956382158-bb926046304a?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" },
+            { id: 9, title: "Home Staging Secrets", category: "Selling", excerpt: "Professional tips to make your property sell faster and for more money.", date: "April 22, 2024", image: "https://images.unsplash.com/photo-1615529328331-f8917597711f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" },
+            { id: 10, title: "Real Estate Tax Strategies", category: "Finance", excerpt: "How to minimize taxes on your property investments.", date: "April 18, 2024", image: "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" },
+            { id: 11, title: "Property Management Tips", category: "Management", excerpt: "Effectively managing rental properties for maximum profit.", date: "April 15, 2024", image: "https://images.unsplash.com/photo-1487956382158-bb926046304a?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" },
+            { id: 12, title: "Neighborhood Appreciation Analysis", category: "Investment", excerpt: "Identifying areas with the highest potential for growth.", date: "April 12, 2024", image: "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" },
+            { id: 13, title: "Real Estate Legal Essentials", category: "Legal", excerpt: "Key legal considerations every property investor should know.", date: "April 8, 2024", image: "https://images.unsplash.com/photo-1518780664697-55e3ad937233?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" },
+            { id: 14, title: "Multifamily Property Investing", category: "Investment", excerpt: "Building wealth through apartment buildings and duplexes.", date: "April 5, 2024", image: "https://images.unsplash.com/photo-1479839672679-a46483c0e7c8?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" },
+            { id: 15, title: "Renovation ROI Guide", category: "Improvement", excerpt: "Which home improvements offer the best return on investment.", date: "April 1, 2024", image: "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" },
+            { id: 16, title: "International Real Estate Investing", category: "Global", excerpt: "Opportunities and challenges of buying property abroad.", date: "March 28, 2024", image: "https://images.unsplash.com/photo-1513584684374-8bab748fbf90?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" },
+            { id: 17, title: "Real Estate Crowdfunding", category: "Investment", excerpt: "How technology is democratizing property investment.", date: "March 25, 2024", image: "https://images.unsplash.com/photo-1560518883-ce09059eeffa?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" },
+            { id: 18, title: "2024 Design Trends", category: "Design", excerpt: "The most popular home design trends this year.", date: "March 22, 2024", image: "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" }
+        ];
+
+        // Pagination variables
+        let currentPage = 1;
+        const articlesPerPage = 6;
+        const totalPages = Math.ceil(blogArticles.length / articlesPerPage);
+
+        // Function to display blog articles for current page
+        function displayBlogArticles(page) {
+            const blogGrid = document.getElementById('blogGrid');
+            blogGrid.innerHTML = '';
+
+            const startIndex = (page - 1) * articlesPerPage;
+            const endIndex = startIndex + articlesPerPage;
+            const pageArticles = blogArticles.slice(startIndex, endIndex);
+
+            pageArticles.forEach(article => {
+                const card = document.createElement('div');
+                card.className = 'blog-card';
+                card.innerHTML = `
+                    <div class="card-image">
+                        <img src="${article.image}" alt="${article.title}">
+                    </div>
+                    <div class="card-content">
+                        <span class="card-category">${article.category}</span>
+                        <h3 class="card-title">${article.title}</h3>
+                        <p class="card-excerpt">${article.excerpt}</p>
+                        <div class="card-meta">
+                            <span>${article.date}</span>
+                            <a href="blog2.html"> <span>Read More →</span></a>
+                        </div>
+                    </div>
+                `;
+                blogGrid.appendChild(card);
+            });
+
+            // Update current page indicator
+            document.getElementById('currentPage').textContent = page;
+
+            // Update pagination buttons
+            updatePagination(page);
+        }
+
+        // Function to update pagination buttons
+        function updatePagination(page) {
+            const pagination = document.getElementById('pagination');
+            pagination.innerHTML = '';
+
+            // Previous button
+            const prevBtn = document.createElement('button');
+            prevBtn.className = 'page-btn';
+            prevBtn.innerHTML = '<i class="fas fa-chevron-left"></i>';
+            prevBtn.disabled = page === 1;
+            prevBtn.addEventListener('click', () => {
+                if (page > 1) {
+                    currentPage = page - 1;
+                    displayBlogArticles(currentPage);
+                }
+            });
+            pagination.appendChild(prevBtn);
+
+            // Page buttons
+            const maxVisiblePages = 5;
+            let startPage = Math.max(1, page - Math.floor(maxVisiblePages / 2));
+            let endPage = Math.min(totalPages, startPage + maxVisiblePages - 1);
+
+            // Adjust if we're at the end
+            if (endPage - startPage + 1 < maxVisiblePages) {
+                startPage = Math.max(1, endPage - maxVisiblePages + 1);
+            }
+
+            // First page button if needed
+            if (startPage > 1) {
+                const firstBtn = document.createElement('button');
+                firstBtn.className = 'page-btn';
+                firstBtn.textContent = '1';
+                firstBtn.addEventListener('click', () => {
+                    currentPage = 1;
+                    displayBlogArticles(currentPage);
+                });
+                pagination.appendChild(firstBtn);
+
+                if (startPage > 2) {
+                    const dotsBtn = document.createElement('button');
+                    dotsBtn.className = 'page-btn dots';
+                    dotsBtn.textContent = '...';
+                    dotsBtn.disabled = true;
+                    pagination.appendChild(dotsBtn);
+                }
+            }
+
+            // Page number buttons
+            for (let i = startPage; i <= endPage; i++) {
+                const pageBtn = document.createElement('button');
+                pageBtn.className = `page-btn ${i === page ? 'active' : ''}`;
+                pageBtn.textContent = i;
+                pageBtn.addEventListener('click', () => {
+                    currentPage = i;
+                    displayBlogArticles(currentPage);
+                });
+                pagination.appendChild(pageBtn);
+            }
+
+            // Last page button if needed
+            if (endPage < totalPages) {
+                if (endPage < totalPages - 1) {
+                    const dotsBtn = document.createElement('button');
+                    dotsBtn.className = 'page-btn dots';
+                    dotsBtn.textContent = '...';
+                    dotsBtn.disabled = true;
+                    pagination.appendChild(dotsBtn);
+                }
+
+                const lastBtn = document.createElement('button');
+                lastBtn.className = 'page-btn';
+                lastBtn.textContent = totalPages;
+                lastBtn.addEventListener('click', () => {
+                    currentPage = totalPages;
+                    displayBlogArticles(currentPage);
+                });
+                pagination.appendChild(lastBtn);
+            }
+
+            // Next button
+            const nextBtn = document.createElement('button');
+            nextBtn.className = 'page-btn';
+            nextBtn.innerHTML = '<i class="fas fa-chevron-right"></i>';
+            nextBtn.disabled = page === totalPages;
+            nextBtn.addEventListener('click', () => {
+                if (page < totalPages) {
+                    currentPage = page + 1;
+                    displayBlogArticles(currentPage);
+                }
+            });
+            pagination.appendChild(nextBtn);
+        }
+
+        // NEW: Mortgage Calculator Function
+        document.getElementById('calcMortgageBtn').addEventListener('click', function () {
+            const price = parseFloat(document.getElementById('mortgagePrice').value) || 750000;
+            const downPercent = parseFloat(document.getElementById('mortgageDown').value) || 20;
+            const rate = parseFloat(document.getElementById('mortgageRate').value) || 5.5;
+
+            const downPayment = price * (downPercent / 100);
+            const loanAmount = price - downPayment;
+            const monthlyRate = (rate / 100) / 12;
+            const numberOfPayments = 30 * 12; // 30-year loan
+
+            const monthlyPayment = loanAmount *
+                (monthlyRate * Math.pow(1 + monthlyRate, numberOfPayments)) /
+                (Math.pow(1 + monthlyRate, numberOfPayments) - 1);
+
+            const totalInterest = (monthlyPayment * numberOfPayments) - loanAmount;
+
+            // Update display
+            document.getElementById('monthlyPayment').textContent = `$${monthlyPayment.toFixed(0)}`;
+            document.getElementById('totalInterest').textContent = `$${totalInterest.toFixed(0)}`;
+            document.getElementById('loanAmount').textContent = `$${loanAmount.toFixed(0)}`;
+        });
+
+        // NEW: ROI Calculator Function
+        document.getElementById('calcRoiBtn').addEventListener('click', function () {
+            const price = parseFloat(document.getElementById('roiPrice').value) || 500000;
+            const rent = parseFloat(document.getElementById('roiRent').value) || 3200;
+            const expenses = parseFloat(document.getElementById('roiExpenses').value) || 1200;
+
+            const monthlyCashFlow = rent - expenses;
+            const annualCashFlow = monthlyCashFlow * 12;
+            const annualROI = (annualCashFlow / price * 100).toFixed(1);
+            const capRate = ((rent * 12) / price * 100).toFixed(1);
+
+            // Update display
+            document.getElementById('monthlyCashFlow').textContent = `$${monthlyCashFlow.toFixed(0)}`;
+            document.getElementById('annualROI').textContent = `${annualROI}%`;
+            document.getElementById('capRate').textContent = `${capRate}%`;
+
+            // Color code based on ROI
+            const roiElement = document.getElementById('annualROI');
+            if (parseFloat(annualROI) >= 8) {
+                roiElement.style.color = '#2ecc71';
+            } else if (parseFloat(annualROI) >= 5) {
+                roiElement.style.color = '#f39c12';
+            } else {
+                roiElement.style.color = '#e74c3c';
+            }
+        });
+
+        // NEW: Affordability Calculator Function
+        document.getElementById('calcAffordBtn').addEventListener('click', function () {
+            const income = parseFloat(document.getElementById('affordIncome').value) || 120000;
+            const debt = parseFloat(document.getElementById('affordDebt').value) || 800;
+            const downPayment = parseFloat(document.getElementById('affordDown').value) || 100000;
+
+            // Simple affordability calculation
+            const monthlyIncome = income / 12;
+            const maxMonthlyPayment = monthlyIncome * 0.28 - debt;
+            const maxHomePrice = (maxMonthlyPayment * 12 * 30) / 0.8; // 30-year loan, 20% down
+
+            // Determine affordability level
+            let affordability = "Limited";
+            let affordabilityColor = "#e74c3c";
+
+            if (maxHomePrice > 800000) {
+                affordability = "Excellent";
+                affordabilityColor = "#2ecc71";
+            } else if (maxHomePrice > 600000) {
+                affordability = "Good";
+                affordabilityColor = "#3498db";
+            } else if (maxHomePrice > 400000) {
+                affordability = "Moderate";
+                affordabilityColor = "#f39c12";
+            }
+
+            // Update display
+            document.getElementById('maxHomePrice').textContent = `$${maxHomePrice.toFixed(0)}`;
+            document.getElementById('monthlyBudget').textContent = `$${maxMonthlyPayment.toFixed(0)}`;
+            document.getElementById('affordability').textContent = affordability;
+            document.getElementById('affordability').style.color = affordabilityColor;
+        });
+
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', function () {
+            // Display initial blog articles
+            displayBlogArticles(currentPage);
+
+            // Trigger all calculator buttons to show initial values
+            document.getElementById('calcMortgageBtn').click();
+            document.getElementById('calcRoiBtn').click();
+            document.getElementById('calcAffordBtn').click();
+        });
+    </script>
+</body>
+
+</html>

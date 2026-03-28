@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Future of Urban Living | Modern Real Estate Insights</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Global Header & Footer -->
+    <link rel="stylesheet" href="globalheaderstyles.css">
+    <link rel="stylesheet" href="globalfooterstyles.css">
+    <style>
+        /* CSS Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+
+        }
+
+   
+
+        :root {
+            --primary: #DBB158;
+            --secondary: #F4F0EC;
+            --white: #ffffff;
+            --black: #000000;
+        }
+
+        body {
+            font-family: 'Source Sans 3', sans-serif;
+            color: var(--black) !important;
+            ;
+            background-color: #F4F0EC;
+            line-height: 1.5;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+          
+        }
+
+        /* Typography Scale - STRICTLY following rules */
+        h1 {
+            font-size: 43px;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        h2 {
+            font-size: 33px;
+            font-weight: 600;
+            line-height: 1.3;
+            margin-bottom: 20px;
+        }
+
+        h3 {
+            font-size: 23px;
+            font-weight: 600;
+            line-height: 1.3;
+            margin-bottom: 15px;
+        }
+
+        h4 {
+            font-size: 22px;
+            font-weight: 500;
+            line-height: 1.4;
+            margin-bottom: 15px;
+        }
+
+        h5,
+        h6 {
+            font-size: 20px;
+            font-weight: 500;
+            line-height: 1.4;
+            margin-bottom: 15px;
+        }
+
+        p,
+        li,
+        .content-text {
+            font-size: 18px;
+            /* margin-bottom: 20px; */
+
+        }
+
+        a {
+            font-size: 17px;
+            text-decoration: none;
+            color: inherit;
+            color: var(--primary);
+        }
+
+
+        span {
+            font-size: 18px;
+        }
+
+        .text-small {
+            font-size: 16px;
+        }
+
+        .text-xsmall {
+            font-size: 14px;
+        }
+
+         section {
+            margin-bottom: var(--section-gap);
+            padding: 30px 50px;
+        }
+
+        /* FIXED: Full-width hero section */
+        .hero-section-wrapper {
+            width: 100vw;
+            position: relative;
+            left: 50%;
+            right: 50%;
+            margin-left: -50vw;
+            margin-right: -50vw;
+            margin-bottom: 30px;
+        }
+
+        /* Section 1: Hero Section - REMOVED border-radius */
+        .hero-section {
+            position: relative;
+            height: 70vh;
+            min-height: 500px;
+            overflow: hidden;
+            display: flex;
+            align-items: flex-end;
+
+            /* REMOVED: border-radius: 15px; */
+        }
+
+        .hero-image {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 70%;
+            object-fit: cover;
+            z-index: 1;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.8) 0%, rgba(0, 0, 0, 0.4) 50%, transparent 100%);
+            z-index: 2;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 3;
+            color: var(--white);
+            padding: 40px;
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .hero-category {
+            display: inline-block;
+            background-color: var(--primary);
+            color: var(--black);
+            padding: 8px 20px;
+            border-radius: 25px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            font-size: 17px;
+        }
+
+        .hero-meta {
+            display: flex;
+            gap: 20px;
+            color: var(--secondary);
+            margin-bottom: 20px;
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Section 2: Content Section */
+        .content-section {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 50px;
+            /* margin-bottom: 30px; */
+        }
+
+        .main-content {
+            padding-right: 20px;
+        }
+
+        .main-content h2 {
+            color: var(--primary);
+        }
+
+        .main-content h4 {
+            color: var(--primary);
+        }
+
+        .intro-text {
+            font-size: 23px;
+            color: #333;
+            line-height: 1.5;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid var(--secondary);
+        }
+
+        .content-image {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin: 25px 0;
+        }
+
+        .highlight-box {
+            background-color: var(--secondary);
+            padding: 30px;
+            border-radius: 10px;
+            margin: 25px 0;
+            border-left: 5px solid var(--primary);
+        }
+
+        .highlight-box h4 {
+            color: var(--black);
+            margin-bottom: 15px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin: 25px 0;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 20px;
+            background-color: var(--white);
+            border: 1px solid var(--secondary);
+            border-radius: 10px;
+        }
+
+        .stat-number {
+            font-size: 33px;
+            font-weight: 700;
+            color: var(--primary);
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 17px;
+            color: #666;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            padding: 25px;
+            background-color: var(--secondary);
+            border-radius: 10px;
+            height: fit-content;
+        }
+
+        .author-card {
+            text-align: center;
+            padding-bottom: 25px;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+            margin-bottom: 25px;
+        }
+
+        .author-image {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 15px;
+            border: 3px solid var(--primary);
+        }
+
+        .sidebar-section {
+            margin-bottom: 25px;
+        }
+
+        .sidebar-section h5 {
+            color: var(--primary);
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .related-list {
+            list-style: none;
+        }
+
+        .related-list li {
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .related-list li:last-child {
+            border-bottom: none;
+        }
+
+        /* Section 3: Why Choose Section */
+        .why-choose-section {
+            /* background-color: var(--secondary); */
+          
+            border-radius: 15px;
+            
+        }
+
+        .why-choose-section h2 {
+            text-align: center;
+            margin-bottom: 40px;
+            color: var(--primary);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+ol, ul {
+    padding-left:0px !important;
+}
+
+* 
+        .feature-item {
+            text-align: center;
+            padding: 30px 20px;
+            background-color: var(--white);
+            border-radius: 10px;
+            transition: transform 0.3s;
+        }
+
+        .feature-item h4 {
+            color: var(--primary);
+        }
+
+        .feature-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature-icon {
+            width: 70px;
+            height: 70px;
+            background-color: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 30px;
+            color: var(--black);
+        }
+
+        /* Section 4: Call to Action */
+        .cta-section {
+            text-align: center;
+         
+            /* background-color: var(--white); */
+            border: 2px solid var(--secondary);
+            border-radius: 15px;
+            margin-bottom: 30px;
+        }
+
+        .cta-section h2 {
+            /* margin-bottom:10px; */
+            color: var(--primary);
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 30px;
+        }
+
+        .btn-primary {
+           display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    background-color: var(--primary);
+    color: var(--white);
+    padding: 18px 42px;
+    font-weight: 700;
+    font-size: 16px;
+    text-decoration: none;
+    border-radius: 4px;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+    border: none;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            margin: auto;
+            background-image: url("images/transparent-logo-1.png");
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: 600px auto;
+            opacity: 0.10;
+            pointer-events: none;
+            z-index: -1;
+            border: none;
+        }
+
+
+        :root[data-theme="dark"]::before {
+            background-image: url("images/transparent-logo-1.png");
+            opacity: 0.10;
+        }
+
+
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .content-section {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .features-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .main-content {
+                padding-right: 0;
+            }
+
+            .hero-content {
+                padding: 30px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 33px;
+            }
+
+            h2 {
+                font-size: 28px;
+            }
+
+            h3 {
+                font-size: 22px;
+            }
+
+            .hero-section {
+                height: 60vh;
+                min-height: 400px;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .btn-primary,
+            .btn-secondary {
+                width: 100%;
+                max-width: 300px;
+            }
+
+            .why-choose-section,
+            .cta-section {
+                padding: 40px 25px;
+            }
+
+            .container {
+                padding: 0 15px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 28px;
+            }
+
+            h2 {
+                font-size: 24px;
+            }
+
+            h3 {
+                font-size: 20px;
+            }
+
+            .hero-section {
+                height: 50vh;
+                min-height: 350px;
+            }
+
+            .hero-content {
+                padding: 20px;
+            }
+
+            .hero-meta {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            body::before {
+                background-size: 400px auto;
+            }
+        }
+
+        :root[data-theme="dark"] .feature-item {
+            background-color: var(--black);
+        }
+
+        :root[data-theme="dark"] .sidebar {
+            background-color: var(--black);
+        }
+
+        :root[data-theme="dark"] a:hover {
+            color: var(--white);
+        }
+
+        @media (max-width: 991.98px) {
+            .navbar-collapse {
+                line-height: 0.5rem;
+                margin-top: -11px;
+            }
+        }
+
+        /* FIX for dropdown issues */
+        .dropdown-toggle {
+            cursor: pointer;
+        }
+
+        .dropdown-menu {
+            display: none;
+            position: absolute;
+            background-color: white;
+            min-width: 155px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+            border-radius: 4px;
+            line-height: 1re
+        }
+
+        .dropdown-menu.show {
+            display: block;
+        }
+
+        /* Ensure proper z-index for header */
+        #site-header {
+            position: relative;
+            z-index: 1001;
+        }
+
+        /* ============================= */
+        /* MOBILE NAV MENU SPACING FIX */
+        /* ============================= */
+
+        @media (max-width: 991px) {
+
+            /* Increase vertical spacing between menu items */
+            .navbar-nav .nav-item {
+                margin-bottom: 1rem;
+            }
+
+            /* Control line height clearly */
+            .navbar-nav .nav-link {
+                line-height: 1rem;
+                /* ✅ exactly what you asked */
+                padding-top: 0.75rem;
+                padding-bottom: 0.75rem;
+                display: block;
+            }
+
+            /* Dropdown items spacing */
+            .navbar-nav .dropdown-menu .dropdown-item {
+                line-height: 1rem;
+                padding-top: 0.75rem;
+                padding-bottom: 0.75rem;
+            }
+        }
+
+             :root[data-theme="dark"] body {
+    color:var(--white) !important;
+}
+
+    </style>
+</head>
+
+<body data-theme="dark">
+    <div id="site-header"></div>
+    <script src="header.js"></script>
+    <div class="container">
+        <!-- FIXED: Full-width hero section -->
+        <div class="hero-section-wrapper">
+            <!-- Section 1: Hero Image with Text - REMOVED border-radius -->
+            <section class="hero-section">
+                <img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80"
+                    alt="Modern Luxury Home" class="hero-image">
+                <div class="hero-overlay"></div>
+                <div class="hero-content">
+                    <span class="hero-category">URBAN LIVING</span>
+                    <h1>The Future of Urban Living: Smart Cities & Sustainable Homes</h1>
+                    <div class="hero-meta">
+                        <div class="meta-item">
+                            <i class="fas fa-calendar"></i>
+                            <span>March 15, 2024</span>
+                        </div>
+                        <div class="meta-item">
+                            <i class="fas fa-user"></i>
+                            <span>Sarah Johnson</span>
+                        </div>
+                        <div class="meta-item">
+                            <i class="fas fa-clock"></i>
+                            <span>8 min read</span>
+                        </div>
+                    </div>
+                    <h4>How technology and sustainability are reshaping modern urban real estate markets</h4>
+                </div>
+            </section>
+        </div>
+
+        <!-- Section 2: Blog Content -->
+        <section class="content-section">
+            <div class="main-content">
+
+                <h2>Redefining Urban Architecture</h2>
+                <p>The concept of urban living has shifted dramatically over the past decade. What was once
+                    characterized by cramped apartments and limited green spaces has evolved into a vision of integrated
+                    communities where technology, sustainability, and human-centered design converge.</p>
+
+                <img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80"
+                    alt="Smart City Architecture" class="content-image">
+
+
+                <h4>Community-Focused Development</h4>
+                <p>The most successful urban developments today prioritize community spaces. Rooftop gardens, co-working
+                    spaces, fitness centers, and communal areas foster social connections and create neighborhoods
+                    rather than just buildings.</p>
+            </div>
+
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <div class="author-card">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRlVparuZ4feRMJDAKgjimGIgPRBCI5jgvPrQ&s"
+                        alt="Author" class="author-image">
+                    <h4>Sarah Johnson</h4>
+                    <p class="text-small">Senior Real Estate Analyst with 12 years of market experience specializing in
+                        urban development and sustainable architecture.</p>
+                </div>
+
+                <div class="sidebar-section">
+                    <h5>Related Articles</h5>
+                    <ul class="related-list">
+                        <li><a href="#">Sustainable Building Materials Guide</a></li>
+                        <li><a href="#">Investment Opportunities in Smart Cities</a></li>
+                        <li><a href="#">2024 Urban Design Trends</a></li>
+                        <li><a href="#">Financing Green Home Upgrades</a></li>
+                        <li><a href="#">Community Development Strategies</a></li>
+                    </ul>
+                </div>
+
+
+            </aside>
+        </section>
+
+        <!-- Section 3: Why Choose This Design -->
+        <section class="why-choose-section">
+            <h2>Why This Design Approach Matters</h2>
+            <div class="features-grid">
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <h3>Sustainability First</h3>
+                    <p>Our designs prioritize environmental responsibility without compromising on luxury or comfort,
+                        creating homes that are both beautiful and sustainable.</p>
+                </div>
+
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3>Smart Integration</h3>
+                    <p>Seamless technology integration enhances daily living while providing energy efficiency and
+                        security benefits that translate to long-term value.</p>
+                </div>
+
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>Community Focus</h3>
+                    <p>Designs that foster social connections and community engagement, creating vibrant neighborhoods
+                        rather than isolated living spaces.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Call to Action -->
+        <section class="cta-section">
+            <h2>Ready to Transform Your Urban Living Experience?</h2>
+            <p>Whether you're looking to invest in smart properties, upgrade your current home, or simply stay informed
+                about the latest urban living trends, we're here to guide your journey.</p>
+
+            <div class="cta-buttons">
+                <a href="contactus.html">
+                    <button class="btn-primary">Schedule a Consultation
+                        <i class="fas fa-arrow-right"></i></button>
+                </a>
+            </div>
+
+            <p style="margin-top:15px; font-size: 16px;">Get exclusive insights delivered to your inbox. Join 15,000+
+                subscribers who receive our weekly market analysis.</p>
+        </section>
+    </div>
+
+    <!-- Add this line BEFORE your footer.js script -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Your existing scripts -->
+    <div id="side-footer"></div>
+    <script src="footer.js"></script>
+    <script>
+        // Simple dark mode detection and watermark
+        document.addEventListener('DOMContentLoaded', function () {
+            // Detect system dark mode
+            if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+                document.body.classList.add('dark-mode');
+            }
+
+            // Update copyright year
+            document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+            // Fix for dropdowns if needed
+            const dropdownToggles = document.querySelectorAll('.dropdown-toggle');
+            dropdownToggles.forEach(toggle => {
+                toggle.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const menu = this.nextElementSibling;
+                    if (menu && menu.classList.contains('dropdown-menu')) {
+                        menu.classList.toggle('show');
+                    }
+                });
+            });
+
+            // Close dropdowns when clicking outside
+            document.addEventListener('click', function (e) {
+                if (!e.target.closest('.dropdown')) {
+                    document.querySelectorAll('.dropdown-menu').forEach(menu => {
+                        menu.classList.remove('show');
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>

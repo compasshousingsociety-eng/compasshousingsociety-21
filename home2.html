@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elite Architecture | Premium Design</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="globalheaderstyles.css">
+    <link rel="stylesheet" href="globalfooterstyles.css">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+           
+        }
+
+        body {
+           font-family: 'Source Sans 3', sans-serif;
+            /* color: #000000; */
+            background-color: #F4F0EC;
+            line-height: 1.5;
+            overflow-x: hidden;
+        }
+
+        /* ===== TYPOGRAPHY - EXACT SIZES ===== */
+        h1 {
+            font-size: 43px;
+            font-weight: 800;
+            line-height: 1.1;
+            letter-spacing: -0.5px;
+        }
+
+        h2 {
+            font-size: 33px;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        h3 {
+            font-size: 23px;
+            font-weight: 700;
+            line-height: 1.3;
+        }
+
+        h4 {
+            font-size: 22px;
+            font-weight: 600;
+        }
+
+        h5,
+        h6 {
+            font-size: 20px;
+            font-weight: 600;
+        }
+
+        p,
+        span,
+        .text-medium {
+            font-size: 18px;
+            font-weight: 400;
+            /* line-height: 1.6; */
+        }
+
+        a,
+        li,
+        .text-small {
+            font-size: 17px;
+        }
+
+        .text-smaller {
+            font-size: 16px;
+        }
+
+        /* ===== COLOR VARIABLES ===== */
+        :root {
+            --primary: #DBB158;
+            --primary-dark: #c99d47;
+            --background: #F4F0EC;
+            --white: #FFFFFF;
+            --black: #000000;
+            --gray: #666666;
+            --light-gray: #999999;
+            --section-gap: 30px;
+        }
+
+        /* ===== CONTAINER ===== */
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            
+        }
+
+        /* ===== SECTIONS ===== */
+        section {
+            margin-bottom: var(--section-gap);
+            padding: 30px 50px;
+        }
+
+        /* ===== FIRST SECTION - HERO ===== */
+        .hero-section {
+            min-height: 85vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
+                url('https://images.unsplash.com/photo-1512917774080-9991f1c4c750?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            display: flex;
+            align-items: center;
+            color: var(--white);
+            padding: 80px 0;
+            position: relative;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(219, 177, 88, 0.1) 0%, rgba(0, 0, 0, 0.8) 100%);
+            z-index: 1;
+        }
+
+        .hero-content {
+            /* max-width: 800px; */
+            position: relative;
+            z-index: 2;
+            text-align: center;
+        }
+
+        .hero-title {
+            margin-bottom: 25px;
+        }
+
+        .hero-title h1 {
+            color: var(--white);
+            margin-bottom: 15px;
+        }
+
+        .hero-title h2 {
+            color: var(--primary);
+            /* margin-bottom:10px; */
+        }
+
+        .hero-description {
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom:15px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            background-color: var(--primary);
+            color: var(--white);
+            padding: 18px 42px;
+            font-weight: 700;
+            font-size: 16px;
+            text-decoration: none;
+            border-radius: 4px;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+            /* margin-bottom: 60px; */
+        }
+
+
+        .stats-row {
+            display: flex;
+            justify-content: center;
+            gap: 60px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 36px;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+        }
+
+        .stat-number span {
+            font-size: 36px;
+            font-weight: 800;
+        }
+
+        .stat-symbol {
+            color: var(--primary);
+        }
+
+        .stat-label {
+            font-size: 16px;
+            color: var(--white);
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* ===== SECOND SECTION - CLIENTS LOGOS ===== */
+
+
+        .clients-section {
+            padding: 30px 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .section-header h2 {
+            font-size: 33px;
+            color: var(--primary);
+        }
+
+        .section-header p {
+            font-size: 18px;
+        }
+
+        .logos-container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            /* FORCE 4 IN ONE ROW */
+            gap: 30px;
+            align-items: center;
+        }
+
+        .logo-item {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* LOGO IMAGE FIX */
+        .logo-item img {
+            max-width: 160px;
+            width: 100%;
+            height: auto;
+            object-fit: contain;
+
+            /* REMOVE ALL EFFECTS */
+            filter: none !important;
+            opacity: 1 !important;
+            transition: none !important;
+        }
+
+        /* REMOVE HOVER EFFECT COMPLETELY */
+        .logo-item:hover img {
+            filter: none;
+            opacity: 1;
+            transform: none;
+        }
+
+
+        /* ===== THIRD SECTION - SERVICES ===== */
+        .services-section {
+          
+            /* background-color: var(--background); */
+        }
+
+        .services-header {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            margin-bottom:30px;
+            align-items: start;
+        }
+
+        .services-title h2 {
+            color: var(--primary);
+            margin-bottom:10px;
+        }
+
+     
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .service-image-card {
+            background: var(--white);
+            border-radius: 10px;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .service-image-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .service-img {
+            height: 220px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .service-img-content {
+            padding: 25px;
+        }
+
+        .service-img-content h3 {
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+      
+
+        /* ===== FOURTH SECTION - ARCHITECT PROFILE ===== */
+        .architect-section {
+           
+            /* background-color: var(--white); */
+        }
+
+        .architect-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .architect-image {
+            height: 500px;
+            background: url('https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?ixlib=rb-4.0.3&auto=format&fit=crop&w=1976&q=80');
+            background-size: cover;
+            background-position: center;
+            border-radius: 10px;
+            position: relative;
+            overflow: hidden;
+        }
+
+
+
+        .architect-content h2 {
+            color: var(--primary);
+            margin-bottom:15px;
+        }
+
+    
+
+        .architect-name {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .architect-experience {
+            /* margin-bottom: 25px; */
+            font-size: 18px;
+        }
+
+        .architect-description {
+            margin-bottom:20px;
+        }
+
+        .architect-buttons {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .architect-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: var(--primary);
+            color: var(--white);
+            padding: 18px 42px;
+            font-weight: 700;
+            font-size: 16px;
+            text-decoration: none;
+            border-radius: 4px;
+            transition: all 0.4s ease;
+        }
+
+        .architect-button.outline {
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+
+        .architect-button.outline:hover {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        /* ===== FIFTH SECTION - PROJECTS ===== */
+        .projects-section {
+           
+            /* background-color: var(--background); */
+        }
+
+        .projects-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .projects-header h2 {
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .projects-header p {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .project-card {
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+            height: 300px;
+            /* transition: all 0.4s ease; */
+        }
+
+      
+
+        .project-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            /* transition: transform 0.5s ease; */
+        }
+
+    
+
+        .project-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 25px;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+            color: var(--white);
+        }
+
+        .project-overlay h4 {
+            color: var(--white);
+            margin-bottom: 10px;
+        }
+
+        .project-overlay p {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 16px;
+        }
+
+      
+        /* ===== ANIMATIONS ===== */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ===== RESPONSIVE DESIGN ===== */
+        @media (max-width: 1100px) {
+
+            .services-grid,
+            .projects-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .architect-container {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .architect-image {
+                height: 400px;
+                order: -1;
+            }
+
+            .watermark {
+                font-size: 200px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 30px;
+            }
+
+            .hero-section {
+                min-height: 70vh;
+                padding: 60px 0;
+            }
+
+            .hero-title h1 {
+                font-size: 38px;
+            }
+
+            .hero-title h2 {
+                font-size: 30px;
+            }
+
+            .services-header {
+                grid-template-columns: 1fr;
+                gap: 30px;
+                margin-bottom: 40px;
+            }
+
+            .logos-container {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 30px;
+            }
+
+            .stats-row {
+                gap: 40px;
+            }
+
+            .stat-number {
+                font-size: 32px;
+            }
+
+            .watermark {
+                font-size: 150px;
+                letter-spacing: 5px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .container {
+                padding: 0 20px;
+            }
+
+            .hero-section {
+                min-height: 60vh;
+                padding: 50px 0;
+            }
+
+            .hero-title h1 {
+                font-size: 32px;
+            }
+
+            .hero-title h2 {
+                font-size: 26px;
+            }
+
+            .services-grid,
+            .projects-grid {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+
+            .logos-container {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+
+            .logo-item {
+                height: 70px;
+            }
+
+            .hero-button,
+            .architect-button {
+                padding: 16px 30px;
+            }
+
+            .stats-row {
+                gap: 30px;
+            }
+
+            .stat-number {
+                font-size: 28px;
+            }
+
+            .watermark {
+                font-size: 100px;
+                letter-spacing: 3px;
+            }
+        }
+
+        /* ===== DARK MODE SUPPORT ===== */
+        @media (prefers-color-scheme: dark) {
+            body {
+                background-color: #121212;
+                color: #f0f0f0;
+            }
+
+            .clients-section,
+            .architect-section {
+                background-color: #1e1e1e;
+            }
+
+            .services-section,
+            .projects-section {
+                background-color: #181818;
+            }
+
+            .hero-description,
+            .services-intro p,
+            .architect-text,
+            .architect-description,
+            .section-header p,
+            .service-img-content p,
+            .project-overlay p {
+                color: rgba(255, 255, 255, 0.8);
+            }
+
+            .services-title h2,
+            .architect-content h2,
+            .projects-header h2,
+            .architect-name,
+            .service-img-content h4,
+            .project-overlay h4 {
+                color: #f0f0f0;
+            }
+
+            .service-image-card {
+                background-color: #2a2a2a;
+                border-color: rgba(255, 255, 255, 0.1);
+            }
+
+            .architect-experience {
+                color: rgba(255, 255, 255, 0.8);
+            }
+
+            .watermark {
+                color: rgba(219, 177, 88, 0.08);
+            }
+
+            .stat-label {
+                color: rgba(255, 255, 255, 0.9);
+            }
+        }
+
+        :root[data-theme="dark"] .service-img-content {
+            background-color: var(--black);
+
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            margin: auto;
+            background-image: url("images/transparent-logo-1.png");
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: 600px auto;
+            opacity: 0.10;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+
+        :root[data-theme="dark"]::before {
+            background-image: url("images/transparent-logo-1.png");
+            opacity: 0.10;
+        }
+
+              :root[data-theme="dark"] body {
+    color:var(--white) !important;
+}
+    </style>
+</head>
+
+<body data-theme="dark">
+
+
+    <div id="site-header"></div>
+    <script src="header.js"></script>
+
+
+    <!-- FIRST SECTION - HERO -->
+    <section class="hero-section">
+        <div class="hero-overlay"></div>
+        <div class="container">
+            <div class="hero-content fade-in">
+                <div class="hero-title">
+                    <h1>Meet and talk with our</h1>
+                    <h1>Best Architecture</h1>
+                </div>
+                <p class="hero-description">
+                    All our teams are professional and competent in their fields and will help you realize your dream
+                    building with the excellent result.
+                </p>
+                <a href="services.html" class="hero-button">
+                    Explore All <i class="fas fa-arrow-right"></i>
+                </a>
+
+                <div class="stats-row">
+                    <div class="stat-item">
+                        <div class="stat-number">
+                            <span class="counter" data-target="300">0</span><span class="stat-symbol">+</span>
+                        </div>
+                        <div class="stat-label">Happy Clients</div>
+                    </div>
+
+                    <div class="stat-item">
+                        <div class="stat-number">
+                            <span class="counter" data-target="900">0</span><span class="stat-symbol">+</span>
+                        </div>
+                        <div class="stat-label">Amazing Projects</div>
+                    </div>
+
+                    <div class="stat-item">
+                        <div class="stat-number">
+                            <span class="counter" data-target="200">0</span><span class="stat-symbol">+</span>
+                        </div>
+                        <div class="stat-label">Awards Winning</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECOND SECTION - CLIENTS LOGOS -->
+    <section class="clients-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Our Trusted Partners</h2>
+                <p>We collaborate with industry leaders to deliver exceptional architectural solutions</p>
+            </div>
+
+            <div class="logos-container">
+                <div class="logo-item">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTfL-cUQHOY8I0NsLbrlkXcH_G3187B-rVPHA&s"
+                        alt="Partner 1">
+                </div>
+
+                <div class="logo-item">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQZxvrrkU02QZvHT16MDBho0qublffm--Oh3w&s"
+                        alt="Partner 2">
+                </div>
+
+                <div class="logo-item">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT_oLycN578uNiFSqzpOu7OQKaUBYPHaaOCSQ&s"
+                        alt="Holcim">
+                </div>
+
+                <div class="logo-item">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/f/f0/MNC_Land_2018.png" alt="MNC">
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- THIRD SECTION - SERVICES -->
+    <section class="services-section">
+        <div class="container">
+          <div class="services-header d-flex justify-content-center">
+    <div class="services-title fade-in text-center">
+        <h2>Our Excellent Services</h2>
+        <p>We provide comprehensive architectural services from concept to completion, ensuring every
+            project exceeds expectations with innovative design and meticulous execution.</p>
+    </div>
+</div>
+
+            <div class="services-grid">
+                <!-- Service 1 -->
+                <div class="service-image-card fade-in">
+                    <div class="service-img"
+                        style="background-image: url('https://images.unsplash.com/photo-1487956382158-bb926046304a?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=80');">
+                    </div>
+                    <div class="service-img-content">
+                        <h3>Architectural Design</h3>
+                        <p>Creative and functional designs tailored to client needs, site conditions, and environmental
+                            considerations.</p>
+                    </div>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="service-image-card fade-in" style="animation-delay: 0.2s;">
+                    <div class="service-img"
+                        style="background-image: url('https://www.asenseinterior.com/assets/mediafile/living_room_interior.jpg');">
+                    </div>
+                    <div class="service-img-content">
+                        <h3>Interior Design</h3>
+                        <p>Creating beautiful, functional interiors that reflect your personality and enhance your
+                            living experience effortlessly.</p>
+                    </div>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="service-image-card fade-in" style="animation-delay: 0.4s;">
+                    <div class="service-img"
+                        style="background-image: url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=80');">
+                    </div>
+                    <div class="service-img-content">
+                        <h3>Project Management</h3>
+                        <p>Comprehensive oversight from concept to completion, ensuring projects are delivered on time
+                            and within budget.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOURTH SECTION - ARCHITECT PROFILE -->
+    <section class="architect-section">
+        <div class="container">
+            <div class="architect-container">
+                <div class="architect-image fade-in"></div>
+
+                <div class="architect-content fade-in" style="animation-delay: 0.3s;">
+                    <h2>Meet Our Lead Architect</h2>
+                    <p class="architect-text">
+                        With decades of experience and a passion for innovative design, our lead architect brings vision
+                        and expertise to every project.
+                    </p>
+
+                    <h3 class="architect-name">Dianne Russell</h3>
+                    <div class="architect-experience">More than 20 years of experience in the field of architecture
+                    </div>
+
+                    <p class="architect-description">
+                        Has worked on projects up to 100+ across residential, commercial, and institutional sectors.
+                        Specializes in sustainable design and innovative architectural solutions that blend
+                        functionality with aesthetic excellence.
+                    </p>
+
+                    <div class="architect-buttons">
+                        <a href="services.html" class="architect-button">
+                            See all team <i class="fas fa-arrow-right"></i>
+                        </a>
+                        <a href="aboutus.html" class="architect-button outline">
+                            How it works </i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FIFTH SECTION - PROJECTS -->
+    <section class="projects-section">
+        <div class="container">
+            <div class="projects-header fade-in">
+                <h2>Our Best Projects</h2>
+                <p>Explore our portfolio of award-winning architectural projects that showcase innovation, creativity,
+                    and exceptional craftsmanship.</p>
+            </div>
+
+            <div class="projects-grid">
+                <!-- Project 1 -->
+                <div class="project-card">
+                    <img src="https://images.unsplash.com/photo-1487956382158-bb926046304a?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=80"
+                        alt="Modern Residence" class="project-img">
+                    <div class="project-overlay">
+                        <h4>Skyline Residence</h4>
+                        <p>Modern luxury home with panoramic city views</p>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="project-card" style="animation-delay: 0.2s;">
+                    <img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=80"
+                        alt="Commercial Building" class="project-img">
+                    <div class="project-overlay">
+                        <h4>Corporate Plaza</h4>
+                        <p>Innovative commercial space with sustainable design</p>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="project-card" style="animation-delay: 0.4s;">
+                    <img src="https://images.unsplash.com/photo-1513584684374-8bab748fbf90?ixlib=rb-4.0.3&auto=format&fit=crop&w=1948&q=80"
+                        alt="Cultural Center" class="project-img">
+                    <div class="project-overlay">
+                        <h4>Cultural Arts Center</h4>
+                        <p>Community-focused architectural and also a landmark</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div id="side-footer"></div>
+    <script src="footer.js">
+
+    </script>
+
+    <script>
+        // Counter Animation for Stats
+        function animateCounter() {
+            const counters = document.querySelectorAll('.counter');
+            const speed = 200;
+
+            counters.forEach(counter => {
+                const updateCount = () => {
+                    const target = +counter.getAttribute('data-target');
+                    const count = +counter.innerText;
+                    const increment = target / speed;
+
+                    if (count < target) {
+                        counter.innerText = Math.ceil(count + increment);
+                        setTimeout(updateCount, 20);
+                    } else {
+                        counter.innerText = target;
+                    }
+                };
+
+                updateCount();
+            });
+        }
+
+        // Intersection Observer for animations
+        function initAnimations() {
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -100px 0px'
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        if (entry.target.classList.contains('hero-section')) {
+                            // Animate counters when hero section is visible
+                            setTimeout(animateCounter, 500);
+                        }
+
+                        // Add visible class to elements
+                        entry.target.classList.add('visible');
+
+                        // Animate child elements with delay
+                        const fadeElements = entry.target.querySelectorAll('.fade-in');
+                        fadeElements.forEach((el, index) => {
+                            setTimeout(() => {
+                                el.classList.add('visible');
+                            }, index * 200);
+                        });
+                    }
+                });
+            }, observerOptions);
+
+            // Observe all sections
+            document.querySelectorAll('section').forEach(section => {
+                observer.observe(section);
+            });
+        }
+
+        // Dark mode adjustment for watermark
+        function adjustWatermarkForDarkMode() {
+            const watermark = document.querySelector('.watermark');
+
+            // Check initial mode
+            if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+                watermark.style.color = 'rgba(219, 177, 88, 0.08)';
+            }
+
+            // Listen for changes
+            window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', e => {
+                watermark.style.color = e.matches ?
+                    'rgba(219, 177, 88, 0.08)' :
+                    'rgba(219, 177, 88, 0.06)';
+            });
+        }
+
+        // Initialize everything when DOM is loaded
+        document.addEventListener('DOMContentLoaded', function () {
+            adjustWatermarkForDarkMode();
+            initAnimations();
+
+            // Add hover effects to project cards
+            const projectCards = document.querySelectorAll('.project-card');
+            projectCards.forEach(card => {
+                card.addEventListener('mouseenter', function () {
+                    this.style.transform = 'translateY(-12px) scale(1.02)';
+                });
+
+                card.addEventListener('mouseleave', function () {
+                    this.style.transform = 'translateY(-10px) scale(1)';
+                });
+            });
+
+            // Add click effects to buttons
+            const buttons = document.querySelectorAll('.hero-button, .architect-button');
+            buttons.forEach(button => {
+                button.addEventListener('mousedown', function () {
+                    this.style.transform = 'translateY(-2px) scale(0.98)';
+                });
+
+                button.addEventListener('mouseup', function () {
+                    this.style.transform = 'translateY(-5px) scale(1)';
+                });
+
+                button.addEventListener('mouseleave', function () {
+                    this.style.transform = 'translateY(0) scale(1)';
+                });
+            });
+        });
+
+        // Animate counters when page loads (fallback)
+        window.addEventListener('load', function () {
+            setTimeout(animateCounter, 1000);
+        });
+    </script>
+</body>
+
+</html>

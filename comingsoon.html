@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prestige Properties | Coming Soon</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Global Header & Footer -->
+    <link rel="stylesheet" href="globalheaderstyles.css">
+    <link rel="stylesheet" href="globalfooterstyles.css">
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+
+        }/* Make Bootstrap mobile menu open instantly */
+.collapsing {
+    transition: none !important;
+}
+
+
+        body::before {
+            content: "";
+             position: absolute;
+    will-change: transform;
+            inset: 0;
+            margin: auto;
+            background-image: url("images/transparent-logo-1.png");
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: 600px auto;
+            opacity: 0.10;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+
+        :root[data-theme="dark"]::before {
+            background-image: url("images/transparent-logo-1.png");
+            opacity: 0.10;
+        }
+
+        :root {
+            --primary: #DBB158;
+            --light-bg: #F4F0EC;
+            --white: #FFFFFF;
+            --black: #000000;
+        }
+
+        body {
+            background-color: var(--light-bg);
+            color: var(--black);
+            min-height: 100vh;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            font-family: 'Source Sans 3', sans-serif;
+        }
+
+        /* Typography - Strict font sizes */
+        h1 {
+            font-size: 43px;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 30px;
+        }
+
+        h2 {
+            font-size: 33px;
+            font-weight: 600;
+            /* line-height: 1.3; */
+            margin-bottom:10px;
+        }
+
+        h3 {
+            font-size: 23px;
+            font-weight: 600;
+            line-height: 1.4;
+            margin-bottom: 30px;
+        }
+
+        h4 {
+            font-size: 22px;
+            font-weight: 500;
+            line-height: 1.4;
+            margin-bottom: 30px;
+        }
+
+        h5,
+        h6 {
+            font-size: 20px;
+            font-weight: 500;
+            line-height: 1.4;
+            margin-bottom: 30px;
+        }
+
+        p,
+        span {
+            font-size: 18px;
+            line-height: 1.6;
+            /* margin-bottom: 30px; */
+        }
+
+        a,
+        li {
+            font-size: 17px;
+            line-height: 1.5;
+        }
+
+        .small-text {
+            font-size: 16px;
+        }
+
+        /* Layout */
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+         
+        }
+
+         section {
+            margin-bottom: var(--section-gap);
+            padding: 30px 50px;
+        }
+        /* Header */
+        header {
+            /* padding: 30px 0; */
+            background-color: var(--white);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo h1 {
+            font-size: 33px;
+            color: var(--primary);
+            margin: 0;
+        }
+
+        /* Main Section */
+        .main-section {
+            /* padding: 60px 0; */
+            min-height: calc(100vh - 160px);
+            display: flex;
+            align-items: center;
+        }
+
+        .content-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 60px;
+            flex-wrap: wrap;
+        }
+
+        .text-content {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .text-content h2 {
+            color: var(--primary);
+        }
+
+        .image-content {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .real-estate-image {
+            width: 100%;
+            height: 500px;
+            /* background-color: var(--primary); */
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            /* box-shadow: 0 15px 30px white; */
+        }
+
+        .image-placeholder {
+            text-align: center;
+            color: var(--white);
+            padding: 30px;
+        }
+
+        .image-placeholder i {
+            font-size: 120px;
+            margin-bottom: 20px;
+        }
+
+        .image-placeholder h4 {
+            color: var(--white);
+            margin-bottom: 10px;
+        }
+
+        /* Button */
+        .btn-explore {
+            display: inline-block;
+            background-color: var(--primary);
+            color: var(--white);
+            padding: 18px 42px;
+            border: none;
+            border-radius:4px;
+            font-size: 17px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            margin-top: 30px;
+        }
+
+        .btn-explore:hover {
+           display: inline-block;
+            background-color: var(--primary);
+            color: var(--white);
+            padding: 18px 42px;
+            border: none;
+            border-radius:4px;
+            font-size: 17px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            margin-top: 30px;
+        }
+
+
+
+
+
+
+        /* Responsive Styles */
+        @media (max-width: 1024px) {
+            h1 {
+                font-size: 38px;
+            }
+
+            h2 {
+                font-size: 30px;
+            }
+
+            .content-wrapper {
+                gap: 40px;
+            }
+
+            .real-estate-image {
+                height: 450px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 33px;
+            }
+
+            h2 {
+                font-size: 27px;
+            }
+
+            h3 {
+                font-size: 22px;
+            }
+
+            h4 {
+                font-size: 20px;
+            }
+
+            .content-wrapper {
+                flex-direction: column;
+            }
+
+            .text-content,
+            .image-content {
+                width: 100%;
+            }
+
+            .real-estate-image {
+                height: 400px;
+            }
+
+            .watermark-logo {
+                font-size: 200px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 28px;
+            }
+
+            h2 {
+                font-size: 24px;
+            }
+
+            h3 {
+                font-size: 20px;
+            }
+
+            .real-estate-image {
+                height: 300px;
+            }
+
+            .image-placeholder i {
+                font-size: 80px;
+            }
+
+            .watermark-logo {
+                font-size: 150px;
+            }
+
+            .contact-info {
+                flex-direction: column;
+                gap: 15px;
+            }
+        }
+
+        /* Dark Mode Support */
+        @media (prefers-color-scheme: dark) {
+            body {
+                background-color: #1a1a1a;
+                color: #f0f0f0;
+            }
+
+            header {
+                background-color: #2a2a2a;
+            }
+
+            .real-estate-image {
+                background-color: #3a3a3a;
+            }
+
+            .watermark-logo {
+                color: #f0f0f0;
+            }
+
+            .logo h1 {
+                color: #DBB158;
+            }
+        }
+             :root[data-theme="dark"] body {
+    color:var(--white) !important;
+}
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+ <body data-theme="dark">
+<div id="site-header"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="header.js"></script>
+
+    <!-- Main Section -->
+    <section class="main-section">
+        <div class="container">
+            <div class="content-wrapper">
+                <div class="text-content">
+                    <h2>Premium Living Experiences Coming Soon</h2>
+
+                    <p>Discover a new standard of luxury living with our exclusive real estate developments. We are
+                        creating exceptional residential spaces that combine modern design, premium amenities, and
+                        sustainable living principles.</p>
+
+                    <p>Our upcoming properties feature innovative architecture, smart home technology, and thoughtfully
+                        designed living spaces.
+
+
+                        <!-- Button that navigates to 4040page.html -->
+                        <a href="404error.html" class="btn-explore">Explore Our Properties
+                            <i class="fas fa-arrow-right"></i></a>
+                </div>
+
+                <div class="image-content">
+                    <div class="real-estate-image">
+                        <div class="image-placeholder">
+                            <img src="https://media.istockphoto.com/id/1150545984/photo/upscale-modern-mansion-with-pool.jpg?s=612x612&w=0&k=20&c=JT7qSGgmlGfiNiqJE2jw6rYwRcYCj9KBs7i2Rmyyypo="
+                                alt="">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+
+ <div id="side-footer"></div>
+   <script src="footer.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="globalheaderstyles.css">
+    <link rel="stylesheet" href="globalfooterstyles.css">
+    <style>
+        :root {
+            --primary: #DBB158;
+            --light-bg: #F4F0EC;
+            --white: #FFFFFF;
+            --black: #000000;
+            --error: #ff3333;
+            --success: #28a745;
+            --text-color: #333333;
+            --gray: #666666;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+          
+        }
+
+        body {
+           font-family: 'Source Sans 3', sans-serif;
+            color: #000000;
+            /* background-color: #F4F0EC; */
+            line-height: 1.5;
+            overflow-x: hidden;
+        }
+
+
+
+        /* Typography sizes - EXACT as specified */
+        h1 {
+            font-size: 43px;
+        }
+
+        h2 {
+            font-size: 33px;
+        }
+
+        h3 {
+            font-size: 23px;
+        }
+
+        h4 {
+            font-size: 22px;
+        }
+
+        h5,
+        h6 {
+            font-size: 20px;
+        }
+
+        p,
+        span {
+            font-size: 18px;
+        }
+
+        li,
+        a,
+        button,
+        label,
+        input {
+            font-size: 17px;
+        }
+
+        .breadcrumb,
+        .breadcrumb a {
+            font-size: 16px;
+        }
+
+
+
+        /* First Section - About Us */
+        .first-section {
+            /* max-width: 1200px; */
+            margin: 0 auto;
+            
+        }
+
+        .main-heading {
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .main-heading h1 {
+            font-size: 43px;
+            font-weight: 400;
+            color: var(--black);
+            letter-spacing: 0.5px;
+        }
+
+        /* Real Estate Hero Image */
+        .hero-image {
+            width: 100%;
+            height: 500px;
+            position: relative;
+            margin-bottom: 40px;
+            overflow: hidden;
+            border-radius: 4px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .hero-quote {
+            position: absolute;
+            bottom: 40px;
+            left: 40px;
+            background-color: rgba(255, 255, 255, 0.9);
+            padding: 30px;
+            max-width: 500px;
+            border-left: 4px solid var(--primary);
+        }
+
+        .hero-quote-text {
+            font-size: 18px;
+            font-style: italic;
+            line-height: 1.6;
+            margin-bottom: 10px;
+            color: var(--black);
+            font-weight: 300;
+        }
+
+        .hero-quote-author {
+            font-size: 18px;
+            color: var(--primary);
+            font-weight: 600;
+            font-style: normal;
+        }
+
+        /* Content with Image Layout */
+        .content-with-image {
+            display: flex;
+            align-items: center;
+            gap: 60px;
+            margin-bottom: 60px;
+        }
+
+        .content-with-image.reverse {
+            flex-direction: row-reverse;
+        }
+
+        @media (max-width: 768px) {
+
+            .content-with-image,
+            .content-with-image.reverse {
+                flex-direction: column;
+                gap: 30px;
+            }
+        }
+
+        .content-side {
+            flex: 1;
+        }
+
+        .content-side h2 {
+            font-size: 33px;
+            margin-bottom:15px;
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .content-side p {
+            /* font-size: 18px; */
+            margin-bottom: 15px;
+            /* line-height: 1.7; */
+        }
+
+        .content-btn {
+            display: inline-block;
+            padding: 12px 0;
+            color: var(--white);
+            text-decoration: none;
+            font-size: 17px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            background-color: var(--primary);
+            padding: 18px 42px;
+            border-radius: 4px;
+        }
+
+        .content-btn:hover {
+           display: inline-block;
+            padding: 12px 0;
+            color: var(--white);
+            text-decoration: none;
+            font-size: 17px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            background-color: var(--primary);
+            padding: 18px 42px;
+            border-radius: 4px;
+        }
+
+
+
+        .image-side {
+            flex: 1;
+        }
+
+        .image-side img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 4px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+       section{
+        padding: 30px 50px;
+         margin-bottom: var(--section-gap);
+       }
+
+        .section-heading {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-heading h2 {
+            font-size: 33px;
+            color: var(--primary);
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .team-images-container {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            max-width: 1000px;
+            margin: 0 auto 50px;
+            flex-wrap: wrap;
+        }
+
+        /* Square team images */
+        .team-image {
+            width: 220px;
+            height: 300px;
+            position: relative;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            overflow: hidden;
+        }
+
+        .team-image:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .team-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .team-info-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(219, 177, 88, 0.95);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .team-image:hover .team-info-overlay {
+            opacity: 1;
+        }
+
+        .team-member-name {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 5px;
+            color: var(--black);
+        }
+
+        .team-member-designation {
+            font-size: 16px;
+            color: var(--black);
+            margin-bottom: 15px;
+            font-weight: 500;
+        }
+
+        .team-social-icons {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 15px;
+        }
+
+        .team-social-icons a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px;
+            height: 32px;
+            background-color: var(--black);
+            color: var(--white);
+            border-radius: 50%;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 14px;
+        }
+
+        .team-social-icons a:hover {
+            background-color: var(--white);
+            color: var(--black);
+            transform: translateY(-2px);
+        }
+
+        .team-contact-info {
+            text-align: center;
+            font-size: 14px;
+            color: var(--black);
+            line-height: 1.4;
+        }
+
+        .company-contact {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(0, 0, 0, 0.1);
+        }
+
+        .company-contact div {
+            margin-bottom: 8px;
+            font-size: 18px;
+            color: var(--black);
+        }
+
+        
+
+        .third-section h2 {
+            text-align: center;
+            font-size: 33px;
+            color: var(--primary);
+            margin-bottom: 40px;
+            font-weight:700;
+        }
+
+        .form-container {
+            max-width: 800px;
+            margin: 0 auto;
+            /* background-color: var(--light-bg); */
+            padding: 40px;
+            border-radius: 4px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+            margin-bottom: 25px;
+        }
+
+        @media (max-width: 576px) {
+            .form-row {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--black);
+            font-size: 17px;
+        }
+
+        .form-group input {
+            padding: 15px;
+            border: 1px solid #ccc;
+            border-radius: 2px;
+            font-size: 17px;
+            transition: border 0.3s ease;
+            background-color: var(--white);
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .full-width {
+            grid-column: 1 / -1;
+        }
+
+        .error {
+            border-color: var(--error) !important;
+        }
+
+        .error-message {
+            color: var(--error);
+            font-size: 15px;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .success-message {
+            background-color: var(--success);
+            color: var(--white);
+            padding: 15px;
+            border-radius: 2px;
+            margin-bottom: 25px;
+            text-align: center;
+            display: none;
+            font-size: 17px;
+        }
+
+   .submit-btn {
+  display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    background-color: var(--primary);
+    color: var(--white);
+    padding: 18px 42px;
+    font-weight: 700;
+    font-size: 16px;
+    text-decoration: none;
+    border-radius: 4px;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+    border: none;
+}
+.form-actions {
+    display: flex;
+    justify-content: center;
+}
+
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .first-section {
+                padding: 30px 15px;
+            }
+
+            .hero-image {
+                height: 400px;
+            }
+
+            .hero-quote {
+                left: 20px;
+                right: 20px;
+                bottom: 20px;
+                max-width: none;
+            }
+
+            .team-images-container {
+                gap: 20px;
+            }
+
+            .team-image {
+                width: 170px;
+                height: 170px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero-image {
+                height: 350px;
+            }
+
+            .hero-quote {
+                padding: 20px;
+            }
+
+            .hero-quote-text {
+                font-size: 18px;
+            }
+
+            .team-images-container {
+                gap: 15px;
+            }
+
+            .team-image {
+                width: 150px;
+                height: 150px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .team-images-container {
+                gap: 12px;
+            }
+
+            .team-image {
+                width: 130px;
+                height: 130px;
+            }
+        }
+
+        :root[data-theme="dark"] .form-group label {
+            color: var(--primary);
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            margin: auto;
+            background-image: url("images/transparent-logo-1.png");
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: 600px auto;
+            opacity: 0.10;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+
+        :root[data-theme="dark"]::before {
+            background-image: url("images/transparent-logo-1.png");
+            opacity: 0.05;
+        }
+
+              :root[data-theme="dark"] body {
+    color:var(--white) !important;
+}
+    </style>
+</head>
+
+<body data-theme="dark">
+    <div id="site-header"></div>
+    <script src="header.js"></script>
+
+    <!-- First Section - About Us -->
+    <section class="first-section">
+        <!-- Real Estate Hero Image with Quote -->
+            <h1 style="color: #DBB158;text-align: center;">Explore About Us</h1>
+
+        <div class="hero-image">
+            <img src="https://images.unsplash.com/photo-1613977257363-707ba9348227?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80"
+                alt="Luxury Interior Design">
+            <div class="hero-quote">
+                <div class="hero-quote-text">
+                    "I like an interior that defies labeling. I don't really want someone to walk into a room and know
+                    that I did it"
+                </div>
+                <div class="hero-quote-author">-BUNNY WILLIAMS</div>
+            </div>
+        </div>
+
+        <!-- What We Do - Left Text, Right Image -->
+        <div class="content-with-image">
+            <div class="content-side">
+                <h2>What We Do</h2>
+                <p>
+                    It is a long established fact that a reader will be distracted by the of readable content of a page
+                    when looking at its layouts the points of using that it has a more-or-less normal distribution of
+                    letters, as opposed to using 'Content here, content here', making it look like readable English.
+                </p>
+                <a href="blog1.html" class="content-btn">Our Concept <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <div class="image-side">
+                <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                    alt="What We Do">
+            </div>
+        </div>
+
+        <!-- The End Result - Right Text, Left Image -->
+        <div class="content-with-image reverse">
+            <div class="content-side">
+                <h2>The End Result</h2>
+                <p>
+                    It is a long established fact that a reader will be distracted by the of readable content of a page
+                    when looking at its layouts the points of using that it has a more-or-less normal distribution of
+                    letters, as opposed to using 'Content here, content here', making it look like readable English.
+                </p>
+                <a href="blog1.html" class="content-btn">Our Portfolio <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <div class="image-side">
+                <img src="https://images.unsplash.com/photo-1616486029423-aaa4789e8c9a?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                    alt="The End Result">
+            </div>
+        </div>
+    </section>
+
+    <!-- Second Section - Team -->
+    <section class="second-section">
+        <div class="section-heading">
+            <h2>What The People Thinks About Us</h2>
+        </div>
+
+        <!-- Team Images (4 square images centered) -->
+        <div class="team-images-container">
+            <!-- Team Member 1 -->
+            <div class="team-image">
+                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80"
+                    alt="Alex Johnson">
+                <div class="team-info-overlay">
+                    <div class="team-member-name">Alex Johnson</div>
+                    <div class="team-member-designation">Creative Director</div>
+                    <div class="team-social-icons">
+                        <a href="https://facebook.com" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://twitter.com" target="_blank"><i class="fab fa-twitter"></i></a>
+                        <a href="https://linkedin.com" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="https://instagram.com" target="_blank"><i class="fab fa-instagram"></i></a>
+                    </div>
+                    <div class="team-contact-info">
+                        alex@example.com<br>+1 (555) 123-4567
+                    </div>
+                </div>
+            </div>
+
+            <!-- Team Member 2 -->
+            <div class="team-image">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSX6rpddl78eutoOndHNg0cujvktSg1GpTzGQ&s"
+                    alt="Sarah Williams">
+                <div class="team-info-overlay">
+                    <div class="team-member-name">Sarah Williams</div>
+                    <div class="team-member-designation">Lead Designer</div>
+                    <div class="team-social-icons">
+                        <a href="https://facebook.com" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://twitter.com" target="_blank"><i class="fab fa-twitter"></i></a>
+                        <a href="https://linkedin.com" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="https://instagram.com" target="_blank"><i class="fab fa-instagram"></i></a>
+                    </div>
+                    <div class="team-contact-info">
+                        sarah@example.com<br>+1 (555) 234-5678
+                    </div>
+                </div>
+            </div>
+
+            <!-- Team Member 3 -->
+            <div class="team-image">
+                <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80"
+                    alt="Michael Chen">
+                <div class="team-info-overlay">
+                    <div class="team-member-name">Michael Chen</div>
+                    <div class="team-member-designation">Project Manager</div>
+                    <div class="team-social-icons">
+                        <a href="https://facebook.com" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://twitter.com" target="_blank"><i class="fab fa-twitter"></i></a>
+                        <a href="https://linkedin.com" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="https://instagram.com" target="_blank"><i class="fab fa-instagram"></i></a>
+                    </div>
+                    <div class="team-contact-info">
+                        michael@example.com<br>+1 (555) 345-6789
+                    </div>
+                </div>
+            </div>
+
+            <!-- Team Member 4 -->
+            <div class="team-image">
+                <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80"
+                    alt="Emily Rodriguez">
+                <div class="team-info-overlay">
+                    <div class="team-member-name">Emily Rodriguez</div>
+                    <div class="team-member-designation">Interior Architect</div>
+                    <div class="team-social-icons">
+                        <a href="https://facebook.com" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://twitter.com" target="_blank"><i class="fab fa-twitter"></i></a>
+                        <a href="https://linkedin.com" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="https://instagram.com" target="_blank"><i class="fab fa-instagram"></i></a>
+                    </div>
+                    <div class="team-contact-info">
+                        emily@example.com<br>+1 (555) 456-7890
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+    </section>
+
+    <!-- Third Section - Contact Form -->
+    <section class="third-section">
+        <h2>Creative Project? Let's have a productive talk.</h2>
+
+        <div class="form-container">
+            <div class="success-message" id="successMessage">
+                Thank you! Your message has been sent successfully. We'll get back to you soon.
+            </div>
+
+            <form id="contactForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="name">Name <span style="color: red;">*</span></label>
+                        <input type="text" id="name" name="name" placeholder="Your name">
+                        <div class="error-message" id="nameError">Please enter a valid name (letters only, no numbers
+                            allowed)</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email <span style="color: red;">*</span></label>
+                        <input type="text" id="email" name="email" placeholder="Your email">
+                        <div class="error-message" id="emailError">Please enter a valid email address ending with
+                            @gmail.com</div>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group full-width">
+                        <label for="message">Hello, I'm interested in.. <span style="color: red;">*</span></label>
+                        <input type="text" id="message" name="message" placeholder="Tell us about your project...">
+                        <div class="error-message" id="messageError">Please enter your message (cannot be empty)</div>
+                    </div>
+                </div>
+
+                <button type="submit" class="submit-btn">Send Now <i class="fas fa-arrow-right"></i></button>
+            </form>
+        </div>
+    </section>
+
+
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const form = document.getElementById('contactForm');
+            const nameInput = document.getElementById('name');
+            const emailInput = document.getElementById('email');
+            const messageInput = document.getElementById('message');
+            const successMessage = document.getElementById('successMessage');
+
+            // Validation functions
+            function isValidName(name) {
+                // Only letters, spaces, hyphens, and apostrophes allowed
+                const nameRegex = /^[A-Za-z\s\-']+$/;
+                return nameRegex.test(name.trim()) && name.trim().length > 0;
+            }
+
+            function isValidEmail(email) {
+                // Must end with @gmail.com, no spaces
+                const emailRegex =  /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.(com|in|org|net)$/i;
+                return emailRegex.test(email.trim()) && !email.includes(' ');
+            }
+
+            function isValidMessage(message) {
+                // Cannot be empty or only spaces
+                return message.trim().length > 0;
+            }
+
+            // Prevent typing spaces at the beginning
+            function preventLeadingSpaces(e) {
+                if (e.target.value === '' && e.key === ' ') {
+                    e.preventDefault();
+                    return;
+                }
+            }
+
+            // Prevent typing numbers in name field
+            function preventNumbers(e) {
+                const numbers = /[0-9]/;
+                if (numbers.test(e.key)) {
+                    e.preventDefault();
+                    return;
+                }
+            }
+
+            // Trim whitespace from all inputs
+            function trimInputs() {
+                nameInput.value = nameInput.value.trim();
+                emailInput.value = emailInput.value.trim();
+                messageInput.value = messageInput.value.trim();
+            }
+
+            // Show error function
+            function showError(input, errorElement) {
+                input.classList.add('error');
+                errorElement.style.display = 'block';
+            }
+
+            // Hide error function
+            function hideError(input, errorElement) {
+                input.classList.remove('error');
+                errorElement.style.display = 'none';
+            }
+
+            // Event listeners for preventing empty spaces
+            nameInput.addEventListener('keydown', function (e) {
+                preventLeadingSpaces(e);
+                preventNumbers(e);
+            });
+
+            emailInput.addEventListener('keydown', function (e) {
+                preventLeadingSpaces(e);
+            });
+
+            messageInput.addEventListener('keydown', function (e) {
+                preventLeadingSpaces(e);
+            });
+
+            // Real-time validation for name
+            nameInput.addEventListener('input', function () {
+                const errorElement = document.getElementById('nameError');
+
+                // Remove any numbers that might have been pasted
+                this.value = this.value.replace(/[0-9]/g, '');
+
+                if (!isValidName(this.value)) {
+                    showError(this, errorElement);
+                    errorElement.textContent = "Please enter a valid name (letters only, no numbers)";
+                } else {
+                    hideError(this, errorElement);
+                }
+            });
+
+            // Real-time validation for email
+            emailInput.addEventListener('input', function () {
+                const errorElement = document.getElementById('emailError');
+
+                // Remove spaces from email
+                this.value = this.value.replace(/\s/g, '');
+
+                if (!isValidEmail(this.value)) {
+                    showError(this, errorElement);
+                } else {
+                    hideError(this, errorElement);
+                }
+            });
+
+            // Real-time validation for message
+            messageInput.addEventListener('input', function () {
+                const errorElement = document.getElementById('messageError');
+
+                if (!isValidMessage(this.value)) {
+                    showError(this, errorElement);
+                } else {
+                    hideError(this, errorElement);
+                }
+            });
+
+            // Form submission
+            form.addEventListener('submit', function (e) {
+                e.preventDefault();
+
+                // Trim all inputs
+                trimInputs();
+
+                const nameValid = isValidName(nameInput.value);
+                const emailValid = isValidEmail(emailInput.value);
+                const messageValid = isValidMessage(messageInput.value);
+
+                // Show/hide errors
+                if (!nameValid) {
+                    showError(nameInput, document.getElementById('nameError'));
+                } else {
+                    hideError(nameInput, document.getElementById('nameError'));
+                }
+
+                if (!emailValid) {
+                    showError(emailInput, document.getElementById('emailError'));
+                } else {
+                    hideError(emailInput, document.getElementById('emailError'));
+                }
+
+                if (!messageValid) {
+                    showError(messageInput, document.getElementById('messageError'));
+                } else {
+                    hideError(messageInput, document.getElementById('messageError'));
+                }
+
+                // If all valid, show success message
+                if (nameValid && emailValid && messageValid) {
+                    successMessage.style.display = 'block';
+
+                    // Reset form after 5 seconds
+                    setTimeout(function () {
+                        form.reset();
+                        successMessage.style.display = 'none';
+
+                        // Clear any error displays
+                        const errors = document.querySelectorAll('.error-message');
+                        errors.forEach(error => error.style.display = 'none');
+
+                        const errorInputs = document.querySelectorAll('.error');
+                        errorInputs.forEach(input => input.classList.remove('error'));
+                    }, 5000);
+                }
+            });
+        });
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <div id="side-footer"></div>
+    <script src="footer.js"></script>
+</body>
+
+</html>

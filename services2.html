@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Real Estate Services | Interno</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Global Header & Footer -->
+    <link rel="stylesheet" href="globalheaderstyles.css">
+    <link rel="stylesheet" href="globalfooterstyles.css">
+
+    <style>
+        :root {
+            --primary: #DBB158;
+            --secondary: #F4F0EC;
+            --white: #fff;
+            --black: #000;
+            --text-dark: #333;
+            --text-light: #666;
+        }
+
+        /* ================= FIXED HEADER OFFSET ================= */
+        body {
+ font-family: 'Source Sans 3', sans-serif;
+            /* padding-top: 110px; */
+            /* MUST match header height */
+            background: #fff;
+            color: var(--text-dark);
+        }
+
+
+        .section-heading {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-heading h2 {
+            font-size: 33px;
+            position: relative;
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+
+        .section-heading p {
+            font-size: 18px;
+            /* margin-top: 20px; */
+        }
+
+        /* ================= HERO ================= */
+        .hero-section {
+            padding: 0;
+        }
+
+        .hero-image {
+            height:300px;
+            background-size: cover;
+            background-position: center;
+            background-image: url("https://img.freepik.com/free-photo/skyscrapers-from-low-angle-view_1359-568.jpg");
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-content {
+            text-align: center;
+            color: #fff;
+        }
+
+        .hero-content h1 {
+            font-size: 43px;
+            color: var(--primary);
+        }
+
+        .hero-content p {
+            font-size: 18px;
+            /* color: var(--black); */
+        }
+
+        /* ================= SERVICES ================= */
+        .services-section {
+            /* background:var(--secondary); */
+           
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .service-card {
+            background: #fff;
+            border-radius: 10px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, .08);
+            transition: .3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+        }
+
+        .service-icon {
+            width: 70px;
+            height: 70px;
+            margin: 0 auto 20px;
+            background: rgba(219, 177, 88, .15);
+            color: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 34px;
+        }
+
+        :root[data-theme="dark"] .service-card {
+            background-color: var(--black);
+            border: 1px solid var(--white);
+
+        }
+
+        :root[data-theme="dark"] .join-box {
+            background-color: var(--black);
+            border: 1px solid var(--white);
+
+        }
+
+        .service-card h3 {
+            font-size: 23px;
+            margin-bottom: 12px;
+            color: var(--primary);
+        }
+
+        .service-card p {
+            font-size: 17px;
+        }
+
+        .service-btn {
+           display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    background-color: var(--primary);
+    color: var(--white);
+    padding: 18px 42px;
+    font-weight: 700;
+    font-size: 16px;
+    text-decoration: none;
+    border-radius: 4px;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+        }
+
+        .service-btn:hover {
+           display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    background-color: var(--primary);
+    color: var(--white);
+    padding: 18px 42px;
+    font-weight: 700;
+    font-size: 16px;
+    text-decoration: none;
+    border-radius: 4px;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+        }
+
+        section{
+            padding: 30px  50px;
+            margin-bottom: var(--section-gap) !important;
+        }
+
+        .join-box {
+            background: var(--secondary);
+            padding: 60px;
+            border-radius: 12px;
+            max-width: 900px;
+            margin: auto;
+            text-align: center;
+        }
+
+        .join-box h2 {
+            font-size: 33px;
+            color: var(--primary);
+        }
+
+        .join-box p {
+            font-size: 18px;
+        }
+
+        .join-btn {
+           display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    background-color: var(--primary);
+    color: var(--white);
+    padding: 18px 42px;
+    font-weight: 700;
+    font-size: 16px;
+    text-decoration: none;
+    border-radius: 4px;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+        }
+
+        .join-btn:hover {
+          display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    background-color: var(--primary);
+    color: var(--white);
+    padding: 18px 42px;
+    font-weight: 700;
+    font-size: 16px;
+    text-decoration: none;
+    border-radius: 4px;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+        }
+
+        /* ================= RESPONSIVE ================= */
+        @media(max-width:1024px) {
+            .services-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media(max-width:768px) {
+            body {
+                padding-top: 95px;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-content h1 {
+                font-size: 34px;
+            }
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            margin: auto;
+            background-image: url("images/transparent-logo-1.png");
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: 600px auto;
+            opacity: 0.10;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+
+        :root[data-theme="dark"]::before {
+            background-image: url("images/transparent-logo-1.png");
+            opacity: 0.10;
+        }
+        
+        :root[data-theme="dark"] .hero-content p,
+:root[data-theme="dark"].hero-content p {
+    color: white !important;
+}
+      :root[data-theme="dark"] body {
+    color:var(--white) !important;
+}
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <div id="site-header"></div>
+    <script src="header.js"></script>
+
+    <!-- HERO -->
+    <section class="hero-section">
+        <div class="hero-image">
+            <div class="hero-content">
+                <h1><b>Premium Real Estate Solutions</b></h1>
+                <p>Exceptional services for all your property needs</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section class="services-section">
+        <div class="container">
+
+            <div class="section-heading">
+                <h2>Our Real Estate Services</h2>
+                <p>Comprehensive solutions for all your property needs</p>
+            </div>
+
+            <div class="services-grid">
+
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-home"></i></div>
+                    <h3>Property Valuation</h3>
+                    <p>Accurate market assessments.</p>
+                    <a href="services2.html" class="btn service-btn">Learn More</a>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-handshake"></i></div>
+                    <h3>Buyer Representation</h3>
+                    <p>End-to-end buying assistance.</p>
+                    <a href="services2.html" class="btn service-btn">Learn More</a>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-sign"></i></div>
+                    <h3>Seller Representation</h3>
+                    <p>Strategic pricing & negotiation.</p>
+                    <a href="services2.html" class="btn service-btn">Learn More</a>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-file-contract"></i></div>
+                    <h3>Property Management</h3>
+                    <p>Complete rental management.</p>
+                    <a href="services2.html" class="btn service-btn">Learn More</a>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-search-dollar"></i></div>
+                    <h3>Investment Consulting</h3>
+                    <p>Maximize property returns.</p>
+                    <a href="services2.html" class="btn service-btn">Learn More</a>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-balance-scale"></i></div>
+                    <h3>Legal Assistance</h3>
+                    <p>Legal support & compliance.</p>
+                    <a href="services2.html" class="btn service-btn">Learn More</a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- JOIN -->
+    <section class="join-section">
+        <div class="container">
+            <div class="join-box">
+                <h2><b>Wanna Join The Interno?</b></h2>
+                <p>Trusted real estate experts delivering premium services.</p>
+                <a href="contactus.html" class="btn join-btn">Contact With Us <i class="fas fa-arrow-right"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <div id="side-footer"></div>
+    <script src="footer.js"></script>
+
+    <!-- BOOTSTRAP JS (VERY IMPORTANT – MUST BE LAST) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html>
