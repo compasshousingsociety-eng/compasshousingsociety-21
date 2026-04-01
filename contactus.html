@@ -603,7 +603,7 @@ section{
         }
 
         // 2. Email validation: Must be valid email format - NO SPACES ALLOWED
-        const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z.-]+\.(com|in|org|net)$/i;
+        const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z-]+\.(com|in|org|net)$/i;
         const trimmedEmail = email.trim();
 
         if (!trimmedEmail) {
